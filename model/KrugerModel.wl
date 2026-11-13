@@ -1,4 +1,5 @@
 (* ::Package:: *)
+
 (* KrugerModel.wl -- shared equations and parameters.
    Load from a notebook with: Get["model/KrugerModel.wl"]
    Z = zebra (main grazers), L = lions, H = hyenas, t in years.
@@ -16,7 +17,7 @@ params0 = <|
   "mL"  -> 0.15    (* lion death rate, 1/yr                     [UNSOURCED] *)
 |>;
 
-(* ---------- Stage 0: zebra + lions ---------- *)
+(* ---------- Stage 0: zebra + lions --------- *)
 fTypeII[a_, h_, Z_] := a Z/(1 + a h Z);
 
 stage0RHS[{Z_, L_}, p_Association] := {
