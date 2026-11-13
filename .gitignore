@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+._*
+
+# Editor / backup files
+*~
+*.bak
+*.swp
+
+# Mathematica caches and binary dumps
+*.mx
+*.nbc
+
+# LaTeX build files (report is written in Overleaf; only the PDF goes here)
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
