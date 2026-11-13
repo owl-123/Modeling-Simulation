@@ -14,10 +14,10 @@ would interventions such as culling lions actually help the prey?
 | Stage | Content | Notebook | Owner |
 |---|---|---|---|
 | 0 | Zebra + lions (logistic prey, type II predation), non-dimensionalisation, Hopf bifurcation | `01_zebra_lion` | Leah |
-| 1 | Add hyenas (competition, kleptoparasitism, intraguild predation), transcritical bifurcation | `02_add_hyenas` | Leah (analysis), Judy (sims) |
+| 1 | Add hyenas (competition, kleptoparasitism, intraguild predation), transcritical bifurcation | `02_add_hyenas` | Judy |
 | 2 | Seasonal rainfall forcing, bifurcation diagram in A, Poincare sections | `03_seasonal_rain` | Leah |
 | 3 | Random droughts, ensembles, interventions | `04_droughts_interventions` | Judy |
-| 4 | (optional) Two zones, water holes | `05_two_zones` | Judy |
+| 4 | (optional) Two zones, water holes | `05_two_zones` | Leah |
 | - | Solvers: RK4, RKF45, accuracy, cost, chaos horizon | `90_numerics` | Judy |
 | - | Parameter table with sources | `00_parameters` | Both |
 
