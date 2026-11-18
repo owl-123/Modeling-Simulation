@@ -38,14 +38,14 @@ Each stage adds one new feature, and opens by saying what the stage before it co
 
 | File | What it contains |
 |---|---|
-| `notebooks/00_parameters.nb` | Every parameter: symbol, meaning, units, value, range and source |
-| `notebooks/01_zebra_lions.nb` | Stage 0: zebra alone first, then add lions. Time series, phase portrait, balance points and their stability, non-dimensionalisation, the bifurcation where cycles start, an interactive slider |
-| `notebooks/02_hyenas.nb` | Stage 1: add hyenas. Simulations, when hyenas can survive alongside lions, the bifurcation where they're pushed out, a check for chaos |
-| `notebooks/03_seasons.nb` | Stage 2: seasonal rain. The wet-year result, a bifurcation diagram against rainfall strength, a once-a-year snapshot plot (Poincaré section), an animation |
-| `notebooks/04_droughts.nb` | Stage 3: random droughts. Hundreds of runs, how likely each animal is to die out, and how sensitive results are to parameters and starting numbers |
-| `notebooks/05_interventions.nb` | Stage 4: doing nothing vs culling lions vs water holes, ending in a recommendation with numbers |
-| `notebooks/06_two_zones.nb` | Stage 5 *(optional)*: near-water and far-from-water zones |
-| `notebooks/90_numerics.nb` | Our own solvers tested: accuracy, step size, speed, and how long a chaotic run stays trustworthy |
+| `00_parameters.nb` | Every parameter: symbol, meaning, units, value, range and source |
+| `01_zebra_lions.nb` | Stage 0: zebra alone first, then add lions. Time series, phase portrait, balance points and their stability, non-dimensionalisation, the bifurcation where cycles start, an interactive slider |
+| `02_hyenas.nb` | Stage 1: add hyenas. Simulations, when hyenas can survive alongside lions, the bifurcation where they're pushed out, a check for chaos |
+| `03_seasons.nb` | Stage 2: seasonal rain. The wet-year result, a bifurcation diagram against rainfall strength, a once-a-year snapshot plot (Poincaré section), an animation |
+| `04_droughts.nb` | Stage 3: random droughts. Hundreds of runs, how likely each animal is to die out, and how sensitive results are to parameters and starting numbers |
+| `05_interventions.nb` | Stage 4: doing nothing vs culling lions vs water holes, ending in a recommendation with numbers |
+| `06_two_zones.nb` | Stage 5 *(optional)*: near-water and far-from-water zones |
+| `90_numerics.nb` | Our own solvers tested: accuracy, step size, speed, and how long a chaotic run stays trustworthy |
 | `model/KrugerModel.wl` | The shared equations and parameter values, loaded by every notebook |
 | `model/Solvers.wl` | Our own RK4 and RKF45 solvers |
 | `figures/` | Every figure used in the report, exported from the notebooks |
