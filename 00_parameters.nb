@@ -10,10 +10,10 @@
 NotebookFileLineBreakTest
 NotebookFileLineBreakTest
 NotebookDataPosition[       154,          7]
-NotebookDataLength[     20365,        534]
-NotebookOptionsPosition[     18491,        494]
-NotebookOutlinePosition[     18886,        510]
-CellTagsIndexPosition[     18843,        507]
+NotebookDataLength[     19862,        522]
+NotebookOptionsPosition[     17988,        482]
+NotebookOutlinePosition[     18383,        498]
+CellTagsIndexPosition[     18340,        495]
 WindowFrame->Normal*)
 
 (* Beginning of Notebook Content *)
@@ -26,12 +26,14 @@ Cell["Parameters", "Title",
 4bdbdac7ba94"],
 
 Cell["\<\
-This notebook lists every parameter in the Kruger predator model, with its \
-meaning, units, value, plausible range and source. Time is measured in years. \
-All other notebooks use the values defined here.\
+Zebra grow until the grass limits them (carrying capacity K). Each lion\
+\[CloseCurlyQuote]s kill rate rises with zebra numbers but levels off, \
+because eating a kill takes time. Lions are born in proportion to what they \
+eat and die at a fixed rate. All other notebooks use the values defined here.\
+\
 \>", "Text",
- CellChangeTimes->{
-  4.003996293267321*^9},ExpressionUUID->"0328ab3d-b5f0-4bc3-8b31-\
+ CellChangeTimes->{4.003996293267321*^9, 
+  4.003999452014161*^9},ExpressionUUID->"0328ab3d-b5f0-4bc3-8b31-\
 c7ee6c21a303"],
 
 Cell[CellGroupData[{
@@ -422,28 +424,22 @@ dd4dc4e1090d"],
 
 Cell["\<\
 1. \[OpenCurlyDoubleQuote]Zebra\[CloseCurlyDoubleQuote] stands for all the \
-grazers lions hunt, mainly zebra and wildebeest.
-2. The park is one well-mixed area, with no space or movement between \
-regions.
-3. Time is in years, and populations are numbers of animals in the whole of \
-Kruger.
-4. Lions in the model eat only zebra, so the model\[CloseCurlyQuote]s lions \
-are the share of Kruger\[CloseCurlyQuote]s lions that zebra can feed (about \
-150 of about 1,700).
-5. Real zebra and lion numbers are at their balance point. This is supported \
-by Ferreira & Funston (2010), who found Kruger lion numbers stable over 30 \
-years.
-6. The zebra growth rate is from Hwange, Zimbabwe (Duncan et al. 2024), not \
-Kruger.
-8. One zebra provides 140 kg of usable mass (Konno 2014). This is a modelling \
-assumption, not a measurement.
-9. The lion death rate uses female survival, because females control how many \
-cubs are born.
-10. K is assumed (60,000), because Kruger has never been without lions. It \
-only needs to be above the real count.\
+grazers lions hunt.
+2. Kruger is one area, with no movement between regions.
+3. Populations are whole-park numbers; time is in years.
+4. Model lions eat only zebra, so they represent the share of Kruger\
+\[CloseCurlyQuote]s 1,684 lions that zebra feed (Ferreira & Funston 2010).
+5. Real zebra and lion numbers are at balance; Kruger lion numbers were \
+stable for 30 years (Ferreira & Funston 2010).
+6. Zebra growth rate is from Hwange, Zimbabwe, not Kruger (Duncan et al. 2024).
+7. One zebra provides 140 kg of usable mass (Konno 2014).
+8. The lion death rate uses females, as they limit how many cubs are born.
+9. K is assumed: Kruger has never been without lions, so it only needs to be \
+above the real count.\
 \>", "Text",
- CellChangeTimes->{{4.003998739380368*^9, 
-  4.003998788728301*^9}},ExpressionUUID->"b175bd00-cd96-4adc-a2a3-\
+ CellChangeTimes->{{4.003998739380368*^9, 4.003998788728301*^9}, {
+  4.003999688401515*^9, 
+  4.003999712505233*^9}},ExpressionUUID->"b175bd00-cd96-4adc-a2a3-\
 c648c4ef3c59"]
 }, Open  ]],
 
@@ -472,22 +468,14 @@ web model that predicts a stable green world in the terrestrial ecosystem\
 Lion Landscapes (n.d.) Diet & Feeding. Available at: \
 https://www.lionlandscapes.org/lion-diet (Accessed: 18 November 2026).
 
-Mills, M.G.L., Biggs, H.C. and Whyte, I.J. (1995) \[OpenCurlyQuote]The \
-relationship between rainfall, lion predation and population trends in \
-African herbivores\[CloseCurlyQuote], Wildlife Research, 22(1), pp. \
-75\[Dash]87. doi:10.1071/WR9950075.
-
-Parliamentary Monitoring Group (2026) Question NW5059 to the Minister of \
-Forestry, Fisheries and the Environment, 13 October. Available at: \
-https://pmg.org.za/committee-question/41235/ (Accessed: 18 November 2026).
-
 Stears, K., Shrader, A. and Castley, G. (2016) \[OpenCurlyQuote]A \
 conservation assessment of Equus quagga\[CloseCurlyQuote], in Child, M.F. et \
 al. (eds.) The Red List of Mammals of South Africa, Swaziland and Lesotho. \
 South Africa: SANBI and EWT.\
 \>", "Text",
- CellChangeTimes->{{4.0039988239870358`*^9, 
-  4.0039988424106207`*^9}},ExpressionUUID->"09a394e4-fcf1-464f-88ec-\
+ CellChangeTimes->{{4.0039988239870358`*^9, 4.0039988424106207`*^9}, {
+  4.0039998227889643`*^9, 
+  4.003999837667906*^9}},ExpressionUUID->"09a394e4-fcf1-464f-88ec-\
 5f63d1ecb68c"]
 }, Open  ]]
 }, Open  ]]
@@ -510,30 +498,30 @@ CellTagsIndex->{}
 (*NotebookFileOutline
 Notebook[{
 Cell[CellGroupData[{
-Cell[576, 22, 153, 3, 96, "Title",ExpressionUUID->"6e4788ce-5c8e-43c1-82f4-4bdbdac7ba94"],
-Cell[732, 27, 331, 7, 77, "Text",ExpressionUUID->"0328ab3d-b5f0-4bc3-8b31-c7ee6c21a303"],
+Cell[576, 22, 153, 3, 130, "Title",ExpressionUUID->"6e4788ce-5c8e-43c1-82f4-4bdbdac7ba94"],
+Cell[732, 27, 451, 9, 77, "Text",ExpressionUUID->"0328ab3d-b5f0-4bc3-8b31-c7ee6c21a303"],
 Cell[CellGroupData[{
-Cell[1088, 38, 145, 3, 66, "Section",ExpressionUUID->"0673907b-025a-4bfc-a2f1-63b589ab491c"],
-Cell[1236, 43, 441, 9, 99, "Text",ExpressionUUID->"59c4fe46-55f0-43ed-ae83-7e2d81a39b75"],
-Cell[1680, 54, 10015, 247, 1540, "Input",ExpressionUUID->"01e8ba3d-404c-4b58-a8ca-8e399264f717"]
+Cell[1208, 40, 145, 3, 66, "Section",ExpressionUUID->"0673907b-025a-4bfc-a2f1-63b589ab491c"],
+Cell[1356, 45, 441, 9, 99, "Text",ExpressionUUID->"59c4fe46-55f0-43ed-ae83-7e2d81a39b75"],
+Cell[1800, 56, 10015, 247, 1254, "Input",ExpressionUUID->"01e8ba3d-404c-4b58-a8ca-8e399264f717"]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[11732, 306, 145, 3, 66, "Section",ExpressionUUID->"1844e6b1-ba65-46f7-95e9-6f9299101d35"],
-Cell[11880, 311, 268, 6, 55, "Text",ExpressionUUID->"35a17655-926c-41b1-bcc0-248ec0d54118"],
-Cell[12151, 319, 766, 22, 70, "Input",ExpressionUUID->"e44a2e38-8a0b-43af-b772-376d6779930f"]
+Cell[11852, 308, 145, 3, 66, "Section",ExpressionUUID->"1844e6b1-ba65-46f7-95e9-6f9299101d35"],
+Cell[12000, 313, 268, 6, 55, "Text",ExpressionUUID->"35a17655-926c-41b1-bcc0-248ec0d54118"],
+Cell[12271, 321, 766, 22, 70, "Input",ExpressionUUID->"e44a2e38-8a0b-43af-b772-376d6779930f"]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[12954, 346, 129, 3, 66, "Section",ExpressionUUID->"27465029-a2a9-4c84-bf2c-8b3bc67c2df9"],
-Cell[13086, 351, 343, 7, 77, "Text",ExpressionUUID->"39533fbc-48de-4362-bce3-255958a68aac"],
-Cell[13432, 360, 1770, 52, 192, "Input",ExpressionUUID->"458b48b5-9dde-47d1-80c6-5d7c65f2b1cd"]
+Cell[13074, 348, 129, 3, 66, "Section",ExpressionUUID->"27465029-a2a9-4c84-bf2c-8b3bc67c2df9"],
+Cell[13206, 353, 343, 7, 55, "Text",ExpressionUUID->"39533fbc-48de-4362-bce3-255958a68aac"],
+Cell[13552, 362, 1770, 52, 131, "Input",ExpressionUUID->"458b48b5-9dde-47d1-80c6-5d7c65f2b1cd"]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[15239, 417, 157, 3, 66, "Section",ExpressionUUID->"3b0dd631-417b-45db-9318-dd4dc4e1090d"],
-Cell[15399, 422, 1190, 24, 383, "Text",ExpressionUUID->"b175bd00-cd96-4adc-a2a3-c648c4ef3c59"]
+Cell[15359, 419, 157, 3, 66, "Section",ExpressionUUID->"3b0dd631-417b-45db-9318-dd4dc4e1090d"],
+Cell[15519, 424, 989, 18, 252, "Text",ExpressionUUID->"b175bd00-cd96-4adc-a2a3-c648c4ef3c59"]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[16626, 451, 155, 3, 66, "Section",ExpressionUUID->"06c3070b-17f4-4e40-980a-98c8a7d70d17"],
-Cell[16784, 456, 1679, 34, 558, "Text",ExpressionUUID->"09a394e4-fcf1-464f-88ec-5f63d1ecb68c"]
+Cell[16545, 447, 155, 3, 66, "Section",ExpressionUUID->"06c3070b-17f4-4e40-980a-98c8a7d70d17"],
+Cell[16703, 452, 1257, 26, 361, "Text",ExpressionUUID->"09a394e4-fcf1-464f-88ec-5f63d1ecb68c"]
 }, Open  ]]
 }, Open  ]]
 }
