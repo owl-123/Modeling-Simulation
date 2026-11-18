@@ -1,130 +1,83 @@
 # Kruger Predators
 
-Modelling and Simulation (DESE71019) coursework, Leah & Judy.
+Modelling and Simulation (DESE71019) coursework.
 
-Lions, spotted hyenas and zebra in Kruger National Park, driven by rainfall. The model is built
-up one stage at a time, and Leah and Judy take the steps in turns.
+## The story
 
-## Summary
+On the African savanna, lions and spotted hyenas hunt the same prey, such as zebra and wildebeest.
+They also steal each other's kills, and lions kill hyenas: in one Namibian study, lions caused 71%
+of hyena deaths.
 
-| Step | Who | What | Notebook | Report section |
-|---|---|---|---|---|
-| 1 | Leah | Context, scope, systems diagram, assumptions | none | §1, §2 |
-| 2 | Judy | Parameter table with sources | `00_parameters` | §2 |
-| 3 | Leah | Stage 0a: zebra on their own (logistic growth) | `01_zebra_lion` | §3 |
-| 4 | Judy | Our own RK4 solver, tested *(parallel)* | `90_numerics` | §4 |
-| 5 | Leah | Stage 0b: add lions, fixed points, stability | `01_zebra_lion` | §3 |
-| 6 | Judy | Euler vs RK4 vs RKF45: accuracy and cost | `90_numerics` | §4 |
-| 7 | Leah | Non-dimensionalise, Hopf bifurcation, Manipulate | `01_zebra_lion` | §3 |
-| 8 | Judy | Stage 1: add hyenas and simulate | `02_add_hyenas` | §5 |
-| 9 | Leah | Stage 1: hyena invasion, transcritical bifurcation | `02_add_hyenas` | §5 |
-| 10 | Judy | Stage 2: seasonal rainfall, wet-year result | `03_seasonal_rain` | §6 |
-| 11 | Leah | Stage 2: period doubling, chaos, animation | `03_seasonal_rain` | §6 |
-| 12 | Judy | How long a chaotic run stays trustworthy *(parallel)* | `90_numerics` | §4 |
-| 13 | Leah | Stage 3: random droughts, ensembles, sensitivity | `04_droughts_interventions` | §7 |
-| 14 | Judy | Stage 3: test the interventions (culling) | `04_droughts_interventions` | §7 |
-| – | Both | Decide whether to do Stage 4 (two zones, water holes) | `05_two_zones` (Judy) | – |
-| 15 | Leah | Discussion, conclusion, abstract | none | §8 |
-| 16 | Judy | Tidy figures and notebooks, check references | all | References |
-| 17 | Leah | Assemble the full draft | none | all |
-| 18 | Judy | Fresh-clone check, make the repo public | none | title page |
-| 19 | Leah | Final edit and submit | none | all |
+Rainfall drives the whole system. A long-term study in Kruger National Park (1968–1992) found that
+zebra and wildebeest did *worse* in wet years, partly because lions caught them more easily then.
+Our model aims to explain that surprising result.
 
-*Parallel* steps don't depend on the step before, so both can work at the same time.
+Kruger has tried two interventions that went wrong, and our model tests them:
 
-## How we work
+- **Culling lions to protect zebra.** The lions replaced themselves, and the prey kept declining
+  until the next dry cycle.
+- **Building water holes.** The zebra moved into previously dry areas, and the lions followed them,
+  so the water helped the hunters too.
 
-- **One person edits a notebook at a time.** Whoever has the step edits that notebook, pushes it,
-  and hands over. Notebooks shared by two steps (`02`, `03`, `04`) pass between us this way.
-- **A step is done when** the notebook is pushed, its figures are exported to `figures/`, and its
-  report paragraphs are written in Overleaf.
-- **Handover check:** before starting your next step, pull, run the other person's notebook from
-  the top, and read their paragraphs.
-- **Every session:** pull first; in Mathematica use *Cell > Delete All Output* before saving;
-  commit and push when you finish.
+"Zebra" in the model stands for the main grazers lions hunt (zebra and wildebeest grouped together).
 
-## Step by step
+## How the model builds up
 
-### Setting up the problem
+Each stage adds one new feature, and opens by saying what the stage before it couldn't explain.
 
-**Step 1 · Leah: Context, scope and systems diagram**
-Draw a systems diagram of rain, grass, zebra, lions and hyenas, and list the model's assumptions.
-Write §1 Introduction (~350 words) and the assumptions part of §2.
+| Stage | What's added | What we look for |
+|---|---|---|
+| 0 | Zebra and lions | Balance points, whether they're stable, timescales (zebra breed faster than lions), and when the system starts cycling |
+| 1 | Hyenas | Two hunters sharing one prey. Can both survive, or does one push the other out? Three animals is the minimum for chaos |
+| 2 | Wet and dry seasons | Rain changes the grass and how easily zebra are caught. Explains the wet-year result, and where chaos appears |
+| 3 | Random droughts | The catastrophe: does a long drought crash zebra numbers and wipe out a hunter, and can it come back? Compare with the 2015/16 Kruger drought |
+| 4 | Interventions | Hundreds of runs with random rainfall, comparing doing nothing, culling lions, and adding water holes (many or few) |
+| 5 *(optional)* | Two zones | Near water and far from water, with animals moving between them (the brief's "pride lands vs shadow lands") |
 
-**Step 2 · Judy: Parameter table with sources**
-Create `00_parameters`: one table with each symbol, its meaning, units, value, range and source.
-Write the §2 parameter table.
+## What's in each file
 
-### Stage 0: zebra and lions
+| File | What it contains |
+|---|---|
+| `notebooks/00_parameters.nb` | Every parameter: symbol, meaning, units, value, range and source |
+| `notebooks/01_zebra_lions.nb` | Stage 0: zebra alone first, then add lions. Time series, phase portrait, balance points and their stability, non-dimensionalisation, the bifurcation where cycles start, an interactive slider |
+| `notebooks/02_hyenas.nb` | Stage 1: add hyenas. Simulations, when hyenas can survive alongside lions, the bifurcation where they're pushed out, a check for chaos |
+| `notebooks/03_seasons.nb` | Stage 2: seasonal rain. The wet-year result, a bifurcation diagram against rainfall strength, a once-a-year snapshot plot (Poincaré section), an animation |
+| `notebooks/04_droughts.nb` | Stage 3: random droughts. Hundreds of runs, how likely each animal is to die out, and how sensitive results are to parameters and starting numbers |
+| `notebooks/05_interventions.nb` | Stage 4: doing nothing vs culling lions vs water holes, ending in a recommendation with numbers |
+| `notebooks/06_two_zones.nb` | Stage 5 *(optional)*: near-water and far-from-water zones |
+| `notebooks/90_numerics.nb` | Our own solvers tested: accuracy, step size, speed, and how long a chaotic run stays trustworthy |
+| `model/KrugerModel.wl` | The shared equations and parameter values, loaded by every notebook |
+| `model/Solvers.wl` | Our own RK4 and RKF45 solvers |
+| `figures/` | Every figure used in the report, exported from the notebooks |
+| `data/` | Real inputs, such as Kruger rainfall records |
 
-**Step 3 · Leah: Zebra on their own**
-Start `01_zebra_lion` with logistic growth, compare the exact and numerical solutions, and find
-the characteristic time 1/r. Write the opening of §3, ending with why this model isn't enough.
+## Mark scheme coverage
 
-**Step 4 · Judy: Our own RK4 solver** *(parallel)*
-Start `90_numerics`: write RK4 and test it against the exact logistic solution and on plain
-Lotka-Volterra. Write the §4 methods paragraph.
+| Criterion | Where it's covered |
+|---|---|
+| Scope and context of the system | The story (report introduction) |
+| Variables, parameters and assumptions | `00_parameters`, systems diagram |
+| Start small and increase complexity | Stages 0 → 5, each opening with the last stage's limitation |
+| Numerical implementation | `model/`, every notebook |
+| Characteristic times, non-dimensionalisation | `01_zebra_lions` |
+| Fixed points, phase space, chaos | `01`, `02`, `03` |
+| Bifurcations and the parameters that drive them | Cycles starting (`01`), hyenas pushed out (`02`), route to chaos (`03`) |
+| Sensitivity to parameters and starting numbers, using many runs | `04_droughts`, `90_numerics` |
+| Stability, accuracy and cost of the algorithms | `90_numerics` |
+| Explaining what the results mean | A sentence of interpretation under every figure |
+| Justifying interventions with predictions | `05_interventions` |
+| Systems diagram, time series, phase portraits, bifurcation diagrams | `figures/` |
+| Animation or interactive plots | Slider (`01`), animation (`03`) |
+| Clear notebook structure, linked from the report | This repo |
+| Proper referencing | `00_parameters` and the report's references |
 
-**Step 5 · Leah: Add lions**
-In `01_zebra_lion`, add lions with a type II hunting rate. Plot time series, a phase portrait and
-nullclines, find the coexistence point Z*, and test its stability. Write that part of §3.
+## Things to watch
 
-**Step 6 · Judy: Accuracy and cost**
-In `90_numerics`, compare Euler, RK4 and RKF45: drift of the conserved quantity V, a log-log
-error plot, and runtime. Write the §4 accuracy and cost paragraphs.
+- Hyena parameters are harder to find than lion ones, so use ranges and let the many runs carry the
+  uncertainty.
+- Lions eat many prey species, so say clearly that "zebra" stands for all the grazers they hunt.
 
-**Step 7 · Leah: Non-dimensionalise and find the Hopf bifurcation**
-In `01_zebra_lion`, rescale to get the groups α, β and δ, raise K until the system cycles, and add
-a Manipulate slider. Move the shared equations into `model/KrugerModel.wl`. Finish §3.
+## Working on the repo
 
-### Stage 1: hyenas
-
-**Step 8 · Judy: Add hyenas and simulate**
-Create `02_add_hyenas`: hyenas share the prey, lose kills to lions and are killed by lions. Plot
-wet and dry cases. Write the opening of §5. Hand the notebook to Leah.
-
-**Step 9 · Leah: Hyena invasion and the transcritical bifurcation**
-In `02_add_hyenas`, derive when hyenas can invade, find the K at which they're squeezed out, and
-check for chaos. Finish §5.
-
-### Stage 2: seasonal rain
-
-**Step 10 · Judy: Add seasonal rainfall**
-Create `03_seasonal_rain`: rainfall drives both grass and lion hunting success. Sweep γ to explain
-the Kruger wet-year result. Write the opening of §6. Hand the notebook to Leah.
-
-**Step 11 · Leah: Period doubling, chaos and animation**
-In `03_seasonal_rain`, make a bifurcation diagram against rainfall amplitude A, a Poincaré
-section and an animation. Finish §6.
-
-**Step 12 · Judy: How long a chaotic run stays trustworthy** *(parallel)*
-In `90_numerics`, measure how fast two nearly identical runs separate, cover floating point and
-the extinction rule, and estimate the cost of 500 runs. Finish §4.
-
-### Stage 3: droughts and interventions
-
-**Step 13 · Leah: Random droughts and ensembles**
-Create `04_droughts_interventions`: random yearly rainfall, 500 runs of 50 years, parameters
-varied ±10% and starting numbers varied. Write the first half of §7. Hand the notebook to Judy.
-
-**Step 14 · Judy: Test the interventions**
-In `04_droughts_interventions`, compare doing nothing, culling lions, and culling at different
-points in the rain cycle, with and without a lion death rate that rises with lion numbers. End
-with a recommendation backed by numbers. Finish §7.
-
-**Both: decide on Stage 4.** Only go ahead if Steps 1–14 are finished. If yes, Judy builds
-`05_two_zones`.
-
-### Finishing
-
-**Step 15 · Leah:** write §8 (discussion, limitations, recommendation) and the abstract.
-
-**Step 16 · Judy:** make all figures consistent, make each notebook run cleanly from the top, and
-check the references.
-
-**Step 17 · Leah:** assemble the full draft; Judy reads it through.
-
-**Step 18 · Judy:** clone the repo into a new folder, run every notebook, make the repo public,
-and put the link on the title page.
-
-**Step 19 · Leah:** final edit and submit.
+Pull before you start. In Mathematica, use *Cell > Delete All Output* before saving. Commit and
+push when you finish. Only one person edits a notebook at a time.
