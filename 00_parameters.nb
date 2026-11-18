@@ -10,17 +10,490 @@
 NotebookFileLineBreakTest
 NotebookFileLineBreakTest
 NotebookDataPosition[       154,          7]
-NotebookDataLength[       814,         34]
-NotebookOptionsPosition[       557,         21]
-NotebookOutlinePosition[       950,         37]
-CellTagsIndexPosition[       907,         34]
+NotebookDataLength[     20365,        534]
+NotebookOptionsPosition[     18491,        494]
+NotebookOutlinePosition[     18886,        510]
+CellTagsIndexPosition[     18843,        507]
 WindowFrame->Normal*)
 
 (* Beginning of Notebook Content *)
 Notebook[{
+
+Cell[CellGroupData[{
+Cell["Parameters", "Title",
+ CellChangeTimes->{{4.003996258597245*^9, 
+  4.003996272221138*^9}},ExpressionUUID->"6e4788ce-5c8e-43c1-82f4-\
+4bdbdac7ba94"],
+
+Cell["\<\
+This notebook lists every parameter in the Kruger predator model, with its \
+meaning, units, value, plausible range and source. Time is measured in years. \
+All other notebooks use the values defined here.\
+\>", "Text",
+ CellChangeTimes->{
+  4.003996293267321*^9},ExpressionUUID->"0328ab3d-b5f0-4bc3-8b31-\
+c7ee6c21a303"],
+
+Cell[CellGroupData[{
+
+Cell["Stage 0: zebra and lions", "Section",
+ CellChangeTimes->{
+  4.003996368860652*^9},ExpressionUUID->"0673907b-025a-4bfc-a2f1-\
+63b589ab491c"],
+
+Cell["\<\
+Zebra grow logistically up to a carrying capacity K. Lions eat zebra with a \
+type II (saturating) hunting rate: when zebra are rare, kills rise with zebra \
+numbers, but each lion can only eat so much because handling a kill takes \
+time. Lions are born in proportion to what they eat and die at a constant \
+rate.\
+\>", "Text",
+ CellChangeTimes->{
+  4.003996383280901*^9},ExpressionUUID->"59c4fe46-55f0-43ed-ae83-\
+7e2d81a39b75"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{"1.", " ", "REAL", " ", "KRUGER", " ", "OBSERVATIONS", " ", 
+    RowBox[{"(", 
+     RowBox[{"calibration", " ", "targets"}], ")"}]}], "*)"}], 
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{"These", " ", "are", " ", "not", " ", "model", " ", 
+     RowBox[{"parameters", ".", "They"}], " ", "are", " ", "real"}], "-", 
+    RowBox[{
+    "world", " ", "numbers", " ", "the", " ", "model", " ", "should", " ", 
+     "reproduce", " ", "at", " ", "its", " ", "balance", " ", 
+     RowBox[{"point", "."}]}]}], "*)"}], 
+  RowBox[{
+   RowBox[{
+    RowBox[{"zebraKruger", "=", 
+     RowBox[{"{", 
+      RowBox[{"29161", ",", "43450"}], "}"}]}], ";"}], "   ", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"Kruger", " ", "plains", " ", "zebra"}], ",", 
+     RowBox[{
+      RowBox[{"counts", " ", "2010"}], "-", 
+      RowBox[{"2012", " ", 
+       RowBox[{"(", 
+        RowBox[{"Stears", " ", "et", " ", 
+         RowBox[{"al", ".", "2016"}]}], ")"}]}]}]}], "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"Zstar", "=", 
+     RowBox[{"Mean", "[", "zebraKruger", "]"}]}], ";"}], "      ", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"target", " ", "zebra", " ", "balance", " ", 
+      RowBox[{"point", ":", 
+       RowBox[{"middle", " ", "of", " ", "the", " ", "range"}]}]}], "=", 
+     "36305.5"}], "*)"}], "\[IndentingNewLine]", "\n", 
+   RowBox[{
+    RowBox[{"lionIntake", "=", "7.5"}], ";"}], "   ", 
+   RowBox[{"(*", 
+    RowBox[{
+    "kg", " ", "of", " ", "meat", " ", "per", " ", "lion", " ", "per", " ", 
+     RowBox[{"day", ":", 
+      RowBox[{
+       RowBox[{"middle", " ", "of", " ", "5"}], "-", 
+       RowBox[{"10", " ", "kg", " ", 
+        RowBox[{"(", 
+         RowBox[{"Lion", " ", "Landscapes", " ", 
+          RowBox[{"n", ".", "d", "."}]}], ")"}]}]}]}]}], "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"zebraMass", "=", "140"}], ";"}], "   ", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"kg", " ", "usable", " ", "mass", " ", "per", " ", "zebra"}], ",", 
+     RowBox[{"excluding", " ", "gut", " ", "contents", " ", 
+      RowBox[{"(", 
+       RowBox[{"Konno", " ", "2014"}], ")"}]}]}], "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"Cstar", "=", 
+     RowBox[{"lionIntake", "*", 
+      RowBox[{"365", "/", "zebraMass"}]}]}], ";"}], "   ", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{
+     "zebra", " ", "eaten", " ", "per", " ", "lion", " ", "per", " ", "year", 
+      " ", "at", " ", "balance"}], "=", "19.6"}], "*)"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+    "2.", " ", "PARAMETERS", " ", "ESTIMATED", " ", "FROM", " ", "DATA"}], 
+    " ", "*)"}], "\[IndentingNewLine]", "\n", 
+   RowBox[{
+    RowBox[{"r", "=", 
+     RowBox[{"Log", "[", "1.223", "]"}]}], ";"}], "  ", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{
+     "max", " ", "growth", " ", "22.3", "%", " ", "per", " ", "year", " ", 
+      RowBox[{"(", 
+       RowBox[{"Duncan", " ", "et", " ", 
+        RowBox[{"al", ".", "2024"}]}], ")"}]}], ",", 
+     RowBox[{
+      RowBox[{"converted", " ", "to", " ", "a", " ", "continuous", " ", 
+       RowBox[{"rate", ":", 
+        RowBox[{"ln", 
+         RowBox[{"(", "1.223", ")"}]}]}]}], "=", 
+      RowBox[{"0.20", " ", "per", " ", "year"}]}]}], "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"K", "=", "60000"}], ";"}], "       ", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"above", " ", "the", " ", "real", " ", "count"}], ",", 
+     RowBox[{
+     "because", " ", "real", " ", "zebra", " ", "are", " ", "held", " ", 
+      "below", " ", "K", " ", "by", " ", "lions"}]}], "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"hL", "=", "0.04"}], ";"}], "        ", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"one", " ", "zebra", " ", 
+      RowBox[{"(", 
+       RowBox[{"140", " ", "kg"}], ")"}], " ", "at", " ", "the", " ", "top", " ",
+       "intake", " ", "of", " ", "10", " ", 
+      RowBox[{"kg", "/", "day"}], " ", "lasts", " ", "14", " ", "days"}], "=", 
+     RowBox[{"0.04", " ", "yr"}]}], "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"mL", "=", 
+     RowBox[{"-", 
+      RowBox[{"Log", "[", "0.803", "]"}]}]}], ";"}], "  ", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+      "mean", " ", "female", " ", "annual", " ", "survival", " ", "across", " ",
+        "6", " ", "Kruger", " ", "zones"}], "=", 
+      RowBox[{"0.803", " ", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"Ferreira", "&"}], " ", "Funston", " ", "2010"}], ")"}]}]}], 
+     ";", 
+     RowBox[{
+      RowBox[{"converted", ":", "mL"}], "=", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"-", "ln"}], 
+        RowBox[{"(", "0.803", ")"}]}], "=", 
+       RowBox[{"0.22", " ", "per", " ", "year"}]}]}]}], "*)"}], "\n", 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{"3.", " ", "PARAMETERS", " ", "CALIBRATED", " ", 
+     RowBox[{"(", "calculated", ")"}]}], "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"eL", "=", 
+     RowBox[{"mL", "/", "Cstar"}]}], ";"}], "                     ", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"at", " ", "balance"}], ",", 
+     RowBox[{
+      RowBox[{"lion", " ", "births"}], "=", 
+      RowBox[{
+       RowBox[{"deaths", ":", 
+        RowBox[{"eL", "*", "Cstar"}]}], "=", "mL"}]}]}], "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"aL", "=", 
+     RowBox[{"mL", "/", 
+      RowBox[{"(", 
+       RowBox[{"Zstar", " ", 
+        RowBox[{"(", 
+         RowBox[{"eL", "-", 
+          RowBox[{"mL", " ", "hL"}]}], ")"}]}], ")"}]}]}], ";"}], "      ", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"rearranged", " ", "from", " ", "Z", "*"}], " ", "=", 
+     RowBox[{"mL", "/", 
+      RowBox[{"(", 
+       RowBox[{"aL", " ", 
+        RowBox[{"(", 
+         RowBox[{"eL", "-", 
+          RowBox[{"mL", " ", "hL"}]}], ")"}]}], ")"}]}]}], "*)"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", " ", 
+    RowBox[{"4.", " ", "THE", " ", "PARAMETER", " ", "TABLE"}], "*)"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"paramTable", "=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"<|", 
+        RowBox[{
+         RowBox[{"\"\<Symbol\>\"", "->", "\"\<r\>\""}], ",", 
+         RowBox[{"\"\<Meaning\>\"", 
+          "->", "\"\<zebra growth rate (maximum, no predators)\>\""}], ",", 
+         RowBox[{"\"\<Units\>\"", "->", "\"\<per year\>\""}], ",", 
+         RowBox[{"\"\<Value\>\"", "->", "r"}], ",", 
+         RowBox[{"\"\<Range\>\"", "->", 
+          RowBox[{"{", 
+           RowBox[{"0.15", ",", "0.25"}], "}"}]}], ",", 
+         RowBox[{"\"\<Source\>\"", 
+          "->", "\"\<Duncan et al. 2024 (22.3%/yr, converted)\>\""}]}], 
+        "|>"}], ",", 
+       RowBox[{"<|", 
+        RowBox[{
+         RowBox[{"\"\<Symbol\>\"", "->", "\"\<K\>\""}], ",", 
+         RowBox[{"\"\<Meaning\>\"", 
+          "->", "\"\<zebra carrying capacity (no lions)\>\""}], ",", 
+         RowBox[{"\"\<Units\>\"", "->", "\"\<zebra\>\""}], ",", 
+         RowBox[{"\"\<Value\>\"", "->", "K"}], ",", 
+         RowBox[{"\"\<Range\>\"", "->", 
+          RowBox[{"{", 
+           RowBox[{"45000", ",", "100000"}], "}"}]}], ",", 
+         RowBox[{"\"\<Source\>\"", 
+          "->", "\"\<Assumed above Kruger count (Stears et al. 2016)\>\""}]}],
+         "|>"}], ",", 
+       RowBox[{"<|", 
+        RowBox[{
+         RowBox[{"\"\<Symbol\>\"", "->", "\"\<aL\>\""}], ",", 
+         RowBox[{"\"\<Meaning\>\"", "->", "\"\<lion attack rate\>\""}], ",", 
+         RowBox[{"\"\<Units\>\"", "->", "\"\<per zebra per year\>\""}], ",", 
+         RowBox[{"\"\<Value\>\"", "->", "aL"}], ",", 
+         RowBox[{"\"\<Range\>\"", "->", "\"\<recalculated\>\""}], ",", 
+         RowBox[{"\"\<Source\>\"", 
+          "->", "\"\<Calibrated so Z* matches Kruger zebra count\>\""}]}], 
+        "|>"}], ",", 
+       RowBox[{"<|", 
+        RowBox[{
+         RowBox[{"\"\<Symbol\>\"", "->", "\"\<hL\>\""}], ",", 
+         RowBox[{"\"\<Meaning\>\"", 
+          "->", "\"\<lion handling time per zebra\>\""}], ",", 
+         RowBox[{"\"\<Units\>\"", "->", "\"\<years per zebra\>\""}], ",", 
+         RowBox[{"\"\<Value\>\"", "->", "hL"}], ",", 
+         RowBox[{"\"\<Range\>\"", "->", 
+          RowBox[{"{", 
+           RowBox[{"0.03", ",", "0.05"}], "}"}]}], ",", 
+         RowBox[{"\"\<Source\>\"", 
+          "->", "\"\<Lion intake (Lion Landscapes n.d.), zebra mass (Konno \
+2014)\>\""}]}], "|>"}], ",", 
+       RowBox[{"<|", 
+        RowBox[{
+         RowBox[{"\"\<Symbol\>\"", "->", "\"\<eL\>\""}], ",", 
+         RowBox[{"\"\<Meaning\>\"", 
+          "->", "\"\<conversion efficiency (new lions per zebra eaten)\>\""}],
+          ",", 
+         RowBox[{"\"\<Units\>\"", "->", "\"\<lions per zebra\>\""}], ",", 
+         RowBox[{"\"\<Value\>\"", "->", "eL"}], ",", 
+         RowBox[{"\"\<Range\>\"", "->", "\"\<recalculated\>\""}], ",", 
+         RowBox[{"\"\<Source\>\"", 
+          "->", "\"\<Calibrated so lion births balance deaths\>\""}]}], 
+        "|>"}], ",", 
+       RowBox[{"<|", 
+        RowBox[{
+         RowBox[{"\"\<Symbol\>\"", "->", "\"\<mL\>\""}], ",", 
+         RowBox[{"\"\<Meaning\>\"", 
+          "->", "\"\<lion death rate (females)\>\""}], ",", 
+         RowBox[{"\"\<Units\>\"", "->", "\"\<per year\>\""}], ",", 
+         RowBox[{"\"\<Value\>\"", "->", "mL"}], ",", 
+         RowBox[{"\"\<Range\>\"", "->", 
+          RowBox[{"{", 
+           RowBox[{"0.16", ",", "0.34"}], "}"}]}], ",", 
+         RowBox[{"\"\<Source\>\"", 
+          "->", "\"\<Ferreira & Funston 2010 (female survival 0.71-0.85, \
+converted)\>\""}]}], "|>"}]}], "\n", "}"}]}], ";"}], "\n", 
+   RowBox[{"Dataset", "[", "paramTable", "]"}]}]}]], "Input",
+ CellChangeTimes->{
+  4.003996430384818*^9, {4.0039971315836773`*^9, 4.003997140678594*^9}, {
+   4.0039977131527863`*^9, 4.003997716278181*^9}, 4.0039978297775803`*^9, {
+   4.003998054378105*^9, 4.0039980781421413`*^9}, 4.003998185582655*^9, {
+   4.003998220167184*^9, 4.003998242782514*^9}},
+ CellLabel->"In[42]:=",ExpressionUUID->"01e8ba3d-404c-4b58-a8ca-8e399264f717"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Values used by the model", "Section",
+ CellChangeTimes->{
+  4.003996583102373*^9},ExpressionUUID->"1844e6b1-ba65-46f7-95e9-\
+6f9299101d35"],
+
+Cell["\<\
+This turns the table above into a simple lookup of symbol \[RightArrow] \
+value, so other notebooks can use the numbers without retyping them.\
+\>", "Text",
+ CellChangeTimes->{
+  4.003996593566306*^9},ExpressionUUID->"35a17655-926c-41b1-bcc0-\
+248ec0d54118"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{
+    "Pair", " ", "each", " ", "symbol", " ", "with", " ", "its", " ", 
+     "value"}], ",", 
+    RowBox[{
+     RowBox[{"e", ".", "g", ".", "\"\<r\>\""}], "->", "0.20"}]}], "*)"}], 
+  RowBox[{"paramValues", "=", 
+   RowBox[{"AssociationThread", "[", 
+    RowBox[{
+     RowBox[{"paramTable", "[", 
+      RowBox[{"[", 
+       RowBox[{"All", ",", "\"\<Symbol\>\""}], "]"}], "]"}], ",", 
+     RowBox[{"paramTable", "[", 
+      RowBox[{"[", 
+       RowBox[{"All", ",", "\"\<Value\>\""}], "]"}], "]"}]}], 
+    "]"}]}]}]], "Input",
+ CellChangeTimes->{{4.0039966112263813`*^9, 4.0039966144193563`*^9}, {
+  4.0039986063248*^9, 
+  4.003998606516225*^9}},ExpressionUUID->"e44a2e38-8a0b-43af-b772-\
+376d6779930f"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Checks", "Section",
+ CellChangeTimes->{
+  4.0039986549525213`*^9},ExpressionUUID->"27465029-a2a9-4c84-bf2c-\
+8b3bc67c2df9"],
+
+Cell["\<\
+These checks confirm the parameters are consistent: lions can survive, the \
+calibration reproduces the kill rate it was built from, and the model\
+\[CloseCurlyQuote]s balance point and bifurcation point are sensible.\
+\>", "Text",
+ CellChangeTimes->{
+  4.003998664737096*^9},ExpressionUUID->"39533fbc-48de-4362-bce3-\
+255958a68aac"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"eL", ">", 
+   RowBox[{"mL", " ", "hL"}]}], "                                      ", 
+  RowBox[{"(*", 
+   RowBox[{"must", " ", "be", " ", 
+    RowBox[{"True", ":", 
+     RowBox[{"otherwise", " ", "lions", " ", "cannot", " ", "survive"}]}]}], 
+   "*)"}]}], "\n", 
+ RowBox[{
+  RowBox[{"aL", " ", 
+   RowBox[{"Zstar", "/", 
+    RowBox[{"(", 
+     RowBox[{"1", "+", 
+      RowBox[{"aL", " ", "hL", " ", "Zstar"}]}], ")"}]}]}], 
+  "                      ", 
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{
+    "kills", " ", "per", " ", "lion", " ", "per", " ", "year", " ", "at", " ", 
+     RowBox[{"balance", ":", 
+      RowBox[{"should", " ", "equal", " ", "Cstar"}]}]}], "=", "19.6"}], 
+   "*)"}]}], "\n", 
+ RowBox[{
+  RowBox[{"Lstar", "=", 
+   RowBox[{
+    RowBox[{"r", "/", "aL"}], " ", 
+    RowBox[{"(", 
+     RowBox[{"1", "-", 
+      RowBox[{"Zstar", "/", "K"}]}], ")"}], " ", 
+    RowBox[{"(", 
+     RowBox[{"1", "+", 
+      RowBox[{"aL", " ", "hL", " ", "Zstar"}]}], ")"}]}]}], "    ", 
+  RowBox[{"(*", 
+   RowBox[{"lions", " ", "at", " ", 
+    RowBox[{"balance", ":", 
+     RowBox[{"about", " ", "148"}]}]}], "*)"}]}], "\n", 
+ RowBox[{"Kcrit", "=", 
+  RowBox[{
+   RowBox[{"2", " ", "Zstar"}], "+", 
+   RowBox[{"1", "/", 
+    RowBox[{"(", 
+     RowBox[{"aL", " ", "hL"}], ")"}], "                     ", 
+    RowBox[{"(*", 
+     RowBox[{
+      RowBox[{"Hopf", " ", 
+       RowBox[{"point", ":", 
+        RowBox[{
+        "above", " ", "this", " ", "K", " ", "the", " ", "system", " ", 
+         "cycles"}]}]}], ",", 
+      RowBox[{"about", " ", "82"}], ",", "700"}], "*)"}]}]}]}]}], "Input",
+ CellChangeTimes->{{4.003998672337343*^9, 4.003998676892253*^9}},
+ CellLabel->"In[56]:=",ExpressionUUID->"458b48b5-9dde-47d1-80c6-5d7c65f2b1cd"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Assumptions", "Section",
+ CellChangeTimes->{{4.0039987199083357`*^9, 
+  4.00399872490285*^9}},ExpressionUUID->"3b0dd631-417b-45db-9318-\
+dd4dc4e1090d"],
+
+Cell["\<\
+1. \[OpenCurlyDoubleQuote]Zebra\[CloseCurlyDoubleQuote] stands for all the \
+grazers lions hunt, mainly zebra and wildebeest.
+2. The park is one well-mixed area, with no space or movement between \
+regions.
+3. Time is in years, and populations are numbers of animals in the whole of \
+Kruger.
+4. Lions in the model eat only zebra, so the model\[CloseCurlyQuote]s lions \
+are the share of Kruger\[CloseCurlyQuote]s lions that zebra can feed (about \
+150 of about 1,700).
+5. Real zebra and lion numbers are at their balance point. This is supported \
+by Ferreira & Funston (2010), who found Kruger lion numbers stable over 30 \
+years.
+6. The zebra growth rate is from Hwange, Zimbabwe (Duncan et al. 2024), not \
+Kruger.
+8. One zebra provides 140 kg of usable mass (Konno 2014). This is a modelling \
+assumption, not a measurement.
+9. The lion death rate uses female survival, because females control how many \
+cubs are born.
+10. K is assumed (60,000), because Kruger has never been without lions. It \
+only needs to be above the real count.\
+\>", "Text",
+ CellChangeTimes->{{4.003998739380368*^9, 
+  4.003998788728301*^9}},ExpressionUUID->"b175bd00-cd96-4adc-a2a3-\
+c648c4ef3c59"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["References ", "Section",
+ CellChangeTimes->{{4.003998806264916*^9, 
+  4.00399881543291*^9}},ExpressionUUID->"06c3070b-17f4-4e40-980a-\
+98c8a7d70d17"],
+
+Cell["\<\
+Duncan, P. et al. (2024) \[OpenCurlyQuote]Population limitation of a \
+non-ruminant in a nutrient-poor ecosystem\[LongDash]predation rather than \
+food\[CloseCurlyQuote], African Journal of Ecology, 62(3). \
+doi:10.1111/aje.13294.
+
+Ferreira, S.M. and Funston, P.J. (2010) \[OpenCurlyQuote]Estimating lion \
+population variables: prey and disease effects in Kruger National Park, South \
+Africa\[CloseCurlyQuote], Wildlife Research, 37(3), pp. 194\[Dash]206. \
+doi:10.1071/WR09030.
+
+Konno, K. (2014) \[OpenCurlyQuote]A general parameterized mathematical food \
+web model that predicts a stable green world in the terrestrial ecosystem\
+\[CloseCurlyQuote], arXiv:1412.5773.
+
+Lion Landscapes (n.d.) Diet & Feeding. Available at: \
+https://www.lionlandscapes.org/lion-diet (Accessed: 18 November 2026).
+
+Mills, M.G.L., Biggs, H.C. and Whyte, I.J. (1995) \[OpenCurlyQuote]The \
+relationship between rainfall, lion predation and population trends in \
+African herbivores\[CloseCurlyQuote], Wildlife Research, 22(1), pp. \
+75\[Dash]87. doi:10.1071/WR9950075.
+
+Parliamentary Monitoring Group (2026) Question NW5059 to the Minister of \
+Forestry, Fisheries and the Environment, 13 October. Available at: \
+https://pmg.org.za/committee-question/41235/ (Accessed: 18 November 2026).
+
+Stears, K., Shrader, A. and Castley, G. (2016) \[OpenCurlyQuote]A \
+conservation assessment of Equus quagga\[CloseCurlyQuote], in Child, M.F. et \
+al. (eds.) The Red List of Mammals of South Africa, Swaziland and Lesotho. \
+South Africa: SANBI and EWT.\
+\>", "Text",
+ CellChangeTimes->{{4.0039988239870358`*^9, 
+  4.0039988424106207`*^9}},ExpressionUUID->"09a394e4-fcf1-464f-88ec-\
+5f63d1ecb68c"]
+}, Open  ]]
+}, Open  ]]
 },
-WindowSize->{808, 731},
-WindowMargins->{{221, Automatic}, {Automatic, 24}},
+WindowSize->{Full, Full},
+WindowMargins->{{Automatic, 321}, {Automatic, 24}},
 FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
 StyleDefinitions->"Default.nb",
 ExpressionUUID->"91da0c71-1d40-4cfc-b2f8-8243055c86d1"
@@ -36,9 +509,34 @@ CellTagsIndex->{}
 *)
 (*NotebookFileOutline
 Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 153, 3, 96, "Title",ExpressionUUID->"6e4788ce-5c8e-43c1-82f4-4bdbdac7ba94"],
+Cell[732, 27, 331, 7, 77, "Text",ExpressionUUID->"0328ab3d-b5f0-4bc3-8b31-c7ee6c21a303"],
+Cell[CellGroupData[{
+Cell[1088, 38, 145, 3, 66, "Section",ExpressionUUID->"0673907b-025a-4bfc-a2f1-63b589ab491c"],
+Cell[1236, 43, 441, 9, 99, "Text",ExpressionUUID->"59c4fe46-55f0-43ed-ae83-7e2d81a39b75"],
+Cell[1680, 54, 10015, 247, 1540, "Input",ExpressionUUID->"01e8ba3d-404c-4b58-a8ca-8e399264f717"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[11732, 306, 145, 3, 66, "Section",ExpressionUUID->"1844e6b1-ba65-46f7-95e9-6f9299101d35"],
+Cell[11880, 311, 268, 6, 55, "Text",ExpressionUUID->"35a17655-926c-41b1-bcc0-248ec0d54118"],
+Cell[12151, 319, 766, 22, 70, "Input",ExpressionUUID->"e44a2e38-8a0b-43af-b772-376d6779930f"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[12954, 346, 129, 3, 66, "Section",ExpressionUUID->"27465029-a2a9-4c84-bf2c-8b3bc67c2df9"],
+Cell[13086, 351, 343, 7, 77, "Text",ExpressionUUID->"39533fbc-48de-4362-bce3-255958a68aac"],
+Cell[13432, 360, 1770, 52, 192, "Input",ExpressionUUID->"458b48b5-9dde-47d1-80c6-5d7c65f2b1cd"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[15239, 417, 157, 3, 66, "Section",ExpressionUUID->"3b0dd631-417b-45db-9318-dd4dc4e1090d"],
+Cell[15399, 422, 1190, 24, 383, "Text",ExpressionUUID->"b175bd00-cd96-4adc-a2a3-c648c4ef3c59"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[16626, 451, 155, 3, 66, "Section",ExpressionUUID->"06c3070b-17f4-4e40-980a-98c8a7d70d17"],
+Cell[16784, 456, 1679, 34, 558, "Text",ExpressionUUID->"09a394e4-fcf1-464f-88ec-5f63d1ecb68c"]
+}, Open  ]]
+}, Open  ]]
 }
 ]
 *)
-
-(* End of internal cache information *)
 
