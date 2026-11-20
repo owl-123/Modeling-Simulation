@@ -1,0 +1,180 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[      5841,        172]
+NotebookOptionsPosition[      4526,        141]
+NotebookOutlinePosition[      4920,        157]
+CellTagsIndexPosition[      4877,        154]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Zebra and Lions", "Title",
+ CellChangeTimes->{{4.004162072776155*^9, 
+  4.004162094862382*^9}},ExpressionUUID->"1954befe-0eed-4981-94d2-\
+96dbb440d53a"],
+
+Cell["\<\
+The preliminary model: one hunter (lions) and one prey (zebra), with no \
+hyenas, seasons or droughts. This notebook simulates the model, finds its \
+balance points and their stability, and finds where the populations start to \
+cycle.\
+\>", "Text",
+ CellChangeTimes->{
+  4.004162107291173*^9},ExpressionUUID->"21860e8f-a3da-448a-b285-\
+59656eebde97"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"NotebookEvaluate", "[", 
+   RowBox[{"FileNameJoin", "[", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"NotebookDirectory", "[", "]"}], 
+      ",", "\"\<00_parameters.nb\>\""}], "}"}], "]"}], "]"}], 
+  ";"}], "\n", "paramValues"}], "Input",
+ CellChangeTimes->{4.004162148290308*^9},
+ CellLabel->"In[40]:=",ExpressionUUID->"b57ad46b-224f-4b2a-855e-0b8154135f06"],
+
+Cell[BoxData[
+ RowBox[{"\[LeftAssociation]", 
+  RowBox[{
+   RowBox[{"\<\"r\"\>", "\[Rule]", "0.20130685670503537`"}], ",", 
+   RowBox[{"\<\"K\"\>", "\[Rule]", "60000"}], ",", 
+   RowBox[{"\<\"aL\"\>", "\[Rule]", "0.002472190118870578`"}], ",", 
+   RowBox[{"\<\"hL\"\>", "\[Rule]", "0.04`"}], ",", 
+   RowBox[{"\<\"eL\"\>", "\[Rule]", "0.011220485517790884`"}], ",", 
+   RowBox[{"\<\"mL\"\>", "\[Rule]", "0.21940056503537533`"}]}], 
+  "\[RightAssociation]"}]], "Output",
+ CellChangeTimes->{4.004162164161687*^9},
+ CellLabel->"Out[41]=",ExpressionUUID->"f9275c85-eb4d-4e72-b576-84ceb0618691"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["The model", "Section",
+ CellChangeTimes->{{4.004162194425252*^9, 4.00416220768605*^9}, {
+  4.004162256383053*^9, 
+  4.004162263686285*^9}},ExpressionUUID->"63ab6591-1bf4-4dc5-94ef-\
+1acfcd514c94"],
+
+Cell["\<\
+The zebra-lion model (Equation 1 in the report). f returns the rate of change \
+of zebra and lions, {dZ/dt, dL/dt}, for given parameters and populations.\
+\>", "Text",
+ CellChangeTimes->{
+  4.0041622676325483`*^9},ExpressionUUID->"68a72c7b-9bf4-45e1-bc61-\
+1595a5b537a9"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"f", "=", 
+   RowBox[{"Function", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+      "r", ",", "K", ",", "aL", ",", "hL", ",", "eL", ",", "mL", ",", "Z", ",",
+        "L"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"r", " ", "Z", " ", 
+         RowBox[{"(", 
+          RowBox[{"1", "-", 
+           RowBox[{"Z", "/", "K"}]}], ")"}]}], "-", 
+        RowBox[{"aL", " ", "Z", " ", 
+         RowBox[{"L", "/", 
+          RowBox[{"(", 
+           RowBox[{"1", "+", 
+            RowBox[{"aL", " ", "hL", " ", "Z"}]}], ")"}]}]}]}], ",", 
+       RowBox[{
+        RowBox[{"eL", " ", "aL", " ", "Z", " ", 
+         RowBox[{"L", "/", 
+          RowBox[{"(", 
+           RowBox[{"1", "+", 
+            RowBox[{"aL", " ", "hL", " ", "Z"}]}], ")"}]}]}], "-", 
+        RowBox[{"mL", " ", "L"}]}]}], "}"}]}], "]"}]}], ";"}]], "Input",
+ CellChangeTimes->{{4.004162336944323*^9, 4.004162336944366*^9}},
+ CellLabel->"In[43]:=",ExpressionUUID->"a65e2f92-d540-43be-88fb-15a27a5b6bbd"],
+
+Cell["\<\
+Check: at the calibrated balance point (Zstar, Lstar), both rates of change \
+should be zero.\
+\>", "Text",
+ CellChangeTimes->{
+  4.004162530362669*^9},ExpressionUUID->"30dc3c5f-29e0-48fe-9d2d-\
+fcae5077594e"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"f", "[", 
+  RowBox[{
+  "r", ",", "K", ",", "aL", ",", "hL", ",", "eL", ",", "mL", ",", "Zstar", ",",
+    "Lstar"}], "]"}]], "Input",
+ CellChangeTimes->{4.004162552343666*^9},
+ CellLabel->"In[45]:=",ExpressionUUID->"a1215ff8-7f90-4e9e-b492-c1cb5a6b8f52"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"-", "4.547473508864641`*^-13"}], ",", 
+   RowBox[{"-", "7.105427357601002`*^-15"}]}], "}"}]], "Output",
+ CellChangeTimes->{4.004162556101362*^9},
+ CellLabel->"Out[45]=",ExpressionUUID->"5d8f3795-e122-4363-9a44-c65f6e55c1bb"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{Full, Full},
+WindowMargins->{{28, Automatic}, {Automatic, 36}},
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"72c4208e-fc19-4dfc-abea-f6cb26a8a57d"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 158, 3, 96, "Title",ExpressionUUID->"1954befe-0eed-4981-94d2-96dbb440d53a"],
+Cell[737, 27, 361, 8, 55, "Text",ExpressionUUID->"21860e8f-a3da-448a-b285-59656eebde97"],
+Cell[CellGroupData[{
+Cell[1123, 39, 398, 10, 49, "Input",ExpressionUUID->"b57ad46b-224f-4b2a-855e-0b8154135f06"],
+Cell[1524, 51, 590, 11, 33, "Output",ExpressionUUID->"f9275c85-eb4d-4e72-b576-84ceb0618691"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[2151, 67, 202, 4, 66, "Section",ExpressionUUID->"63ab6591-1bf4-4dc5-94ef-1acfcd514c94"],
+Cell[2356, 73, 281, 6, 33, "Text",ExpressionUUID->"68a72c7b-9bf4-45e1-bc61-1595a5b537a9"],
+Cell[2640, 81, 1043, 29, 29, "Input",ExpressionUUID->"a65e2f92-d540-43be-88fb-15a27a5b6bbd"],
+Cell[3686, 112, 219, 6, 33, "Text",ExpressionUUID->"30dc3c5f-29e0-48fe-9d2d-fcae5077594e"],
+Cell[CellGroupData[{
+Cell[3930, 122, 277, 6, 29, "Input",ExpressionUUID->"a1215ff8-7f90-4e9e-b492-c1cb5a6b8f52"],
+Cell[4210, 130, 276, 6, 35, "Output",ExpressionUUID->"5d8f3795-e122-4363-9a44-c65f6e55c1bb"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
