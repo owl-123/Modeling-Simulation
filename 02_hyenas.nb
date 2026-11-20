@@ -3,10 +3,10 @@
 NotebookFileLineBreakTest
 NotebookFileLineBreakTest
 NotebookDataPosition[         0,          0]
-NotebookDataLength[    641114,      11516]
-NotebookOptionsPosition[    636395,      11423]
-NotebookOutlinePosition[    636789,      11439]
-CellTagsIndexPosition[    636746,      11436]
+NotebookDataLength[    632117,      11313]
+NotebookOptionsPosition[    627400,      11220]
+NotebookOutlinePosition[    627794,      11236]
+CellTagsIndexPosition[    627751,      11233]
 WindowFrame->Normal*)
 
 (* Beginning of Notebook Content *)
@@ -1508,35 +1508,6 @@ Cell[CellGroupData[{
 
 Cell[BoxData[{
  RowBox[{
-  RowBox[{"starts", "=", 
-   RowBox[{"{", 
-    RowBox[{
-     RowBox[{"{", 
-      RowBox[{"1.01", ",", "0.99"}], "}"}], ",", 
-     RowBox[{"{", 
-      RowBox[{"0.99", ",", "1.01"}], "}"}]}], "}"}]}], ";"}], "\n", 
- RowBox[{
-  RowBox[{
-   RowBox[{"runs", "=", 
-    RowBox[{"Table", "[", 
-     RowBox[{
-      RowBox[{"runRKF45", "[", 
-       RowBox[{
-        RowBox[{"rhs3", "[", 
-         RowBox[{"K", ",", "s", ",", "q", ",", "0"}], "]"}], ",", 
-        RowBox[{"{", 
-         RowBox[{"Zstar", ",", 
-          RowBox[{
-           RowBox[{"st", "[", 
-            RowBox[{"[", "1", "]"}], "]"}], " ", "Lstar3"}], ",", 
-          RowBox[{
-           RowBox[{"st", "[", 
-            RowBox[{"[", "2", "]"}], "]"}], " ", "Hstar3"}]}], "}"}], ",", 
-        RowBox[{"10", "^", 
-         RowBox[{"-", "6"}]}], ",", "1500"}], "]"}], ",", 
-      RowBox[{"{", 
-       RowBox[{"st", ",", "starts"}], "}"}]}], "]"}]}], ";"}], "\n"}], "\[IndentingNewLine]", 
- RowBox[{
   RowBox[{
    RowBox[{
     RowBox[{"plotRun", "[", 
@@ -1589,44 +1560,61 @@ Cell[BoxData[{
        RowBox[{"{", 
         RowBox[{"\"\<Time (years)\>\"", 
          ",", "\"\<Population / balance value\>\""}], "}"}]}], ",", 
-      RowBox[{"PlotLegends", "->", 
+      RowBox[{"ImageSize", "->", "400"}], ",", 
+      RowBox[{"BaseStyle", "->", 
        RowBox[{"{", 
-        RowBox[{"\"\<Zebra\>\"", ",", "\"\<Lions\>\"", 
-         ",", "\"\<Hyenas\>\""}], "}"}]}]}], "]"}]}], ";"}], 
+        RowBox[{"FontSize", "->", "12"}], "}"}]}]}], "]"}]}], ";"}], 
   "\[IndentingNewLine]"}], "\n", 
  RowBox[{"whoWinsPlot", "=", 
-  RowBox[{"GraphicsRow", "[", 
+  RowBox[{"Legended", "[", 
    RowBox[{
-    RowBox[{"{", 
+    RowBox[{"GraphicsRow", "[", 
      RowBox[{
-      RowBox[{"plotRun", "[", 
+      RowBox[{"{", 
        RowBox[{
-        RowBox[{"runs", "[", 
-         RowBox[{"[", "1", "]"}], "]"}], ",", "\"\<1% more lions\>\""}], 
-       "]"}], ",", 
-      RowBox[{"plotRun", "[", 
+        RowBox[{"plotRun", "[", 
+         RowBox[{
+          RowBox[{"runs", "[", 
+           RowBox[{"[", "1", "]"}], "]"}], ",", "\"\<1% more lions\>\""}], 
+         "]"}], ",", 
+        RowBox[{"plotRun", "[", 
+         RowBox[{
+          RowBox[{"runs", "[", 
+           RowBox[{"[", "2", "]"}], "]"}], ",", "\"\<1% more hyenas\>\""}], 
+         "]"}]}], "}"}], ",", 
+      RowBox[{"Spacings", "->", "10"}]}], "]"}], ",", 
+    RowBox[{"Placed", "[", 
+     RowBox[{
+      RowBox[{"LineLegend", "[", 
        RowBox[{
-        RowBox[{"runs", "[", 
-         RowBox[{"[", "2", "]"}], "]"}], ",", "\"\<1% more hyenas\>\""}], 
-       "]"}]}], "}"}], ",", 
-    RowBox[{"ImageSize", "->", "900"}]}], "]"}]}]}], "Input",
+        RowBox[{
+         RowBox[{"ColorData", "[", "97", "]"}], "/@", 
+         RowBox[{"{", 
+          RowBox[{"1", ",", "2", ",", "3"}], "}"}]}], ",", 
+        RowBox[{"{", 
+         RowBox[{"\"\<Zebra\>\"", ",", "\"\<Lions\>\"", 
+          ",", "\"\<Hyenas\>\""}], "}"}], ",", 
+        RowBox[{"LegendLayout", "->", "\"\<Row\>\""}], ",", 
+        RowBox[{"LabelStyle", "->", "12"}]}], "]"}], ",", "Bottom"}], "]"}]}],
+    "]"}]}]}], "Input",
  CellChangeTimes->{{4.004185057612422*^9, 4.004185057612561*^9}, {
-  4.004185601067162*^9, 4.004185601495473*^9}},
+   4.004185601067162*^9, 4.004185601495473*^9}, 4.004185992531885*^9, 
+   4.004186068839306*^9},
  CellLabel->
-  "In[221]:=",ExpressionUUID->"5b97603d-e5c4-4bb8-a4eb-c42d45dbebb7"],
+  "In[236]:=",ExpressionUUID->"5b97603d-e5c4-4bb8-a4eb-c42d45dbebb7"],
 
 Cell[BoxData[
- GraphicsBox[{{}, {InsetBox[
-     TemplateBox[{
-       GraphicsBox[{{}, {{{}, {}, 
-           TagBox[{
-             Hue[0.67, 0.6, 0.6], 
-             Directive[
-              PointSize[
-               NCache[
-                Rational[1, 360], 0.002777777777777778]], 
-              RGBColor[0.24, 0.6, 0.8], 
-              AbsoluteThickness[2]], 
+ TemplateBox[{
+   GraphicsBox[{{}, {
+      InsetBox[
+       GraphicsBox[{{}, {{}, {}, 
+          TagBox[{
+            RGBColor[0.24, 0.6, 0.8], 
+            PointSize[
+             NCache[
+              Rational[1, 360], 0.002777777777777778]], 
+            AbsoluteThickness[2], 
+            StyleBox[
              LineBox[CompressedData["
 1:eJxUV3c81f/3R5Q9EyoNUipJpIx0TmZRpGRk783l4uJKlJSipYFSUUlWpIgy
 Slb23tx77XntEj797vfP3/3nPs7jvF6vM9/nPJ+77bwvOLIwMTHJCDIx/e//
@@ -3200,15 +3188,15 @@ c8OPuiIIf1u9bsmWQkaXpscsfIrB0TlH0seOQopXyiL37y6Be3dlS1ecoZB+
 nOT73by/AlYeGXuS7UQh4cmx9xePVQL90eE12heJXq/nXcW6+h2esL3jS7hE
 oT8/3XXoT6qg87+M7HlnCnlvclt4klYN1q/pp3RcKWSmEmf0vL4GaAJcXL5u
 ZN5LSnzjZ2rhbJxGefplog/Jjcq2j+vgfxegGps=
-              "]]}, Annotation[#, "Charting`Private`Tag#1"]& ], 
-           TagBox[{
-             Hue[0.9060679774997897, 0.6, 0.6], 
-             Directive[
-              PointSize[
-               NCache[
-                Rational[1, 360], 0.002777777777777778]], 
-              RGBColor[0.95, 0.627, 0.1425], 
-              AbsoluteThickness[2]], 
+              "]], FontSize -> 12]}, 
+           Annotation[#, "Charting`Private`Tag#1"]& ], 
+          TagBox[{
+            RGBColor[0.95, 0.627, 0.1425], 
+            PointSize[
+             NCache[
+              Rational[1, 360], 0.002777777777777778]], 
+            AbsoluteThickness[2], 
+            StyleBox[
              LineBox[CompressedData["
 1:eJw0V3c81f/3N0sZGSkqKvHJKEIko3NCZEYUsveeFxdXQpQio1IolZIGaSpK
 2hGZpRLZO+NO1+77/v3xu//cx3mc93md8zrj9XyerR6hh725ODg4dohycPzf
@@ -4783,15 +4771,15 @@ Fh4ON1+OdKGxdLHPfoE1NfBSoOX3Zleip9msAaZ6NSyy7L6d4UZj9rvDFwrd
 q2DghtlyPXfCh6pTfIdeVMJtRjJv/FEa484UfeXwVkLdf28zJjxoHNe0csn3
 qwD7JwP79I+TeVQ62TI1WQ4cfm7uAE/Cv8Ht229fKYeDDzXz3pygMfMGo+O3
 RDn8D4B9Las=
-              "]]}, Annotation[#, "Charting`Private`Tag#2"]& ], 
-           TagBox[{
-             Hue[0.1421359549995791, 0.6, 0.6], 
-             Directive[
-              PointSize[
-               NCache[
-                Rational[1, 360], 0.002777777777777778]], 
-              RGBColor[0.455, 0.7, 0.21], 
-              AbsoluteThickness[2]], 
+              "]], FontSize -> 12]}, 
+           Annotation[#, "Charting`Private`Tag#2"]& ], 
+          TagBox[{
+            RGBColor[0.455, 0.7, 0.21], 
+            PointSize[
+             NCache[
+              Rational[1, 360], 0.002777777777777778]], 
+            AbsoluteThickness[2], 
+            StyleBox[
              LineBox[CompressedData["
 1:eJw0V3c8l+/3tknISlRUSiU07PmcE1KUQkb23tsbb7wRQstMZimViBBpIPMj
 kr23siJZkVJCX78/fs8/z+u8zn3uc13XOfdzP+eAlbuOLQ0VFZUoJxXV/73/
@@ -6372,269 +6360,103 @@ KXSpH9KFM6c3d7I50Wh/RdqqyC86sPqWb/41Zxp13c/hZz2pA0WzH05nudLI
 USr3BOLVgRr+j4/BnUbWG45t31SHgMdsIrPZg0abZFJ6+l0QTKcar9PyolHT
 lKM9QxRBJtNV7kveNMoaLpdsqNWGkZMNzX98CP/GL3caamqD9eXpYzp+NNrL
 UnFxzTMtoPjY2WP9aXTQVrPCxF8LnIvUHtQH0Cha4Bh7raAW/A9HtSIO
-              "]]}, Annotation[#, "Charting`Private`Tag#3"]& ]}}, {{}, {}}}, {
-        DisplayFunction -> Identity, DisplayFunction -> Identity, 
-         PlotInteractivity :> True, 
-         DefaultBaseStyle -> {"PlotGraphics", "Graphics"}, AspectRatio -> 
-         NCache[GoldenRatio^(-1), 0.6180339887498948], Axes -> {True, True}, 
-         AxesLabel -> {None, None}, AxesOrigin -> {0, 0}, DisplayFunction :> 
-         Identity, Frame -> {{True, True}, {True, True}}, FrameLabel -> {{
-            FormBox[
-             TagBox["\"Population / balance value\"", HoldForm], 
-             TraditionalForm], None}, {
-            FormBox[
-             TagBox["\"Time (years)\"", HoldForm], TraditionalForm], None}}, 
-         FrameTicks -> {{Automatic, Automatic}, {Automatic, Automatic}}, 
-         GridLines -> {None, None}, GridLinesStyle -> Directive[
-           GrayLevel[0.5, 0.4]], 
-         Method -> {
-          "AxisPadding" -> Scaled[0.02], "DefaultBoundaryStyle" -> Automatic, 
-           "DefaultGraphicsInteraction" -> {
-            "Version" -> 1.2, "TrackMousePosition" -> {True, False}, 
-             "Effects" -> {
-              "Highlight" -> {"ratio" -> 2}, 
-               "HighlightPoint" -> {"ratio" -> 2}, 
-               "Droplines" -> {
-                "freeformCursorMode" -> True, 
-                 "placement" -> {"x" -> "All", "y" -> "None"}}}}, 
-           "DefaultMeshStyle" -> AbsolutePointSize[6], 
-           "DefaultPlotStyle" -> {
-             Directive[
-              RGBColor[0.24, 0.6, 0.8], 
-              AbsoluteThickness[2]], 
-             Directive[
-              RGBColor[0.95, 0.627, 0.1425], 
-              AbsoluteThickness[2]], 
-             Directive[
-              RGBColor[0.455, 0.7, 0.21], 
-              AbsoluteThickness[2]], 
-             Directive[
-              RGBColor[0.922526, 0.385626, 0.209179], 
-              AbsoluteThickness[2]], 
-             Directive[
-              RGBColor[0.578, 0.51, 0.85], 
-              AbsoluteThickness[2]], 
-             Directive[
-              RGBColor[0.772079, 0.431554, 0.102387], 
-              AbsoluteThickness[2]], 
-             Directive[
-              RGBColor[0., 0.6, 0.6], 
-              AbsoluteThickness[2]], 
-             Directive[
-              RGBColor[0.9, 0.36, 0.684], 
-              AbsoluteThickness[2]], 
-             Directive[
-              RGBColor[0.56, 0.7, 0.], 
-              AbsoluteThickness[2]], 
-             Directive[
-              RGBColor[0.9, 0.54, 0.], 
-              AbsoluteThickness[2]], 
-             Directive[
-              RGBColor[0.585, 0.5976, 0.9], 
-              AbsoluteThickness[2]], 
-             Directive[
-              RGBColor[0.9, 0.45, 0.45], 
-              AbsoluteThickness[2]], 
-             Directive[
-              RGBColor[0.7632186717367254, 0.8174402144034898, 0.], 
-              AbsoluteThickness[2]], 
-             Directive[
-              RGBColor[
-              0.8554632469481959, 0.24885384718327969`, 0.8334053873948551], 
-              AbsoluteThickness[2]], 
-             Directive[
-              RGBColor[
-              0.032972823413648836`, 0.7396719749139476, 0.534700104525218], 
-              AbsoluteThickness[2]]}, "DomainPadding" -> Scaled[0.02], 
-           "RangePadding" -> Scaled[0.05], "OptimizePlotMarkers" -> True, 
-           "IncludeHighlighting" -> Automatic, "HighlightStyle" -> Automatic, 
-           "OptimizePlotMarkers" -> True, "IncludeHighlighting" -> 
-           "CurrentSet", "HighlightStyle" -> Automatic, "OptimizePlotMarkers" -> 
-           True, "CoordinatesToolOptions" -> {"DisplayFunction" -> ({
-               (Identity[#]& )[
-                Part[#, 1]], 
-               (Identity[#]& )[
-                Part[#, 2]]}& ), "CopiedValueFunction" -> ({
-               (Identity[#]& )[
-                Part[#, 1]], 
-               (Identity[#]& )[
-                Part[#, 2]]}& )}}, PlotInteractivity :> True, PlotLabel -> 
-         FormBox["\"1% more lions\"", TraditionalForm], 
-         PlotRange -> {{0., 800.}, {0, 2.5108317467845094`}}, 
-         PlotRangeClipping -> True, PlotRangePadding -> {{None, None}, {
-            Scaled[0.02], 
-            Scaled[0.05]}}, Ticks -> {Automatic, Automatic}, 
-         PlotInteractivity :> True}], 
-       FormBox[
-        FormBox[
-         TemplateBox[{"\"Zebra\"", "\"Lions\"", "\"Hyenas\""}, "LineLegend", 
-          DisplayFunction -> (FormBox[
-            StyleBox[
-             StyleBox[
-              PaneBox[
-               TagBox[
-                GridBox[{{
-                   TagBox[
-                    GridBox[{{
-                    GraphicsBox[{{
-                    Directive[
-                    EdgeForm[
-                    Directive[
-                    Opacity[0.3], 
-                    GrayLevel[0]]], 
-                    PointSize[0.5], 
-                    RGBColor[0.24, 0.6, 0.8], 
-                    AbsoluteThickness[2]], {
-                    LineBox[{{0, 12.5}, {20, 12.5}}]}}, {
-                    Directive[
-                    EdgeForm[
-                    Directive[
-                    Opacity[0.3], 
-                    GrayLevel[0]]], 
-                    PointSize[0.5], 
-                    RGBColor[0.24, 0.6, 0.8], 
-                    AbsoluteThickness[2]], {}}}, AspectRatio -> Full, 
-                    ImageSize -> {20, 12.5}, PlotRangePadding -> None, 
-                    ImagePadding -> Automatic, 
-                    BaselinePosition -> (Scaled[0.18000000000000002`] -> 
-                    Baseline)], #}, {
-                    GraphicsBox[{{
-                    Directive[
-                    EdgeForm[
-                    Directive[
-                    Opacity[0.3], 
-                    GrayLevel[0]]], 
-                    PointSize[0.5], 
-                    RGBColor[0.95, 0.627, 0.1425], 
-                    AbsoluteThickness[2]], {
-                    LineBox[{{0, 12.5}, {20, 12.5}}]}}, {
-                    Directive[
-                    EdgeForm[
-                    Directive[
-                    Opacity[0.3], 
-                    GrayLevel[0]]], 
-                    PointSize[0.5], 
-                    RGBColor[0.95, 0.627, 0.1425], 
-                    AbsoluteThickness[2]], {}}}, AspectRatio -> Full, 
-                    ImageSize -> {20, 12.5}, PlotRangePadding -> None, 
-                    ImagePadding -> Automatic, 
-                    BaselinePosition -> (Scaled[0.18000000000000002`] -> 
-                    Baseline)], #2}, {
-                    GraphicsBox[{{
-                    Directive[
-                    EdgeForm[
-                    Directive[
-                    Opacity[0.3], 
-                    GrayLevel[0]]], 
-                    PointSize[0.5], 
-                    RGBColor[0.455, 0.7, 0.21], 
-                    AbsoluteThickness[2]], {
-                    LineBox[{{0, 12.5}, {20, 12.5}}]}}, {
-                    Directive[
-                    EdgeForm[
-                    Directive[
-                    Opacity[0.3], 
-                    GrayLevel[0]]], 
-                    PointSize[0.5], 
-                    RGBColor[0.455, 0.7, 0.21], 
-                    AbsoluteThickness[2]], {}}}, AspectRatio -> Full, 
-                    ImageSize -> {20, 12.5}, PlotRangePadding -> None, 
-                    ImagePadding -> Automatic, 
-                    BaselinePosition -> (Scaled[0.18000000000000002`] -> 
-                    Baseline)], #3}}, 
-                    GridBoxAlignment -> {
-                    "Columns" -> {Center, Left}, "Rows" -> {{Baseline}}}, 
-                    AutoDelete -> False, 
-                    GridBoxDividers -> {
-                    "Columns" -> {{False}}, "Rows" -> {{False}}}, 
-                    GridBoxItemSize -> {
-                    "Columns" -> {{All}}, "Rows" -> {{All}}}, 
-                    GridBoxSpacings -> {
-                    "Columns" -> {{0.5}}, "Rows" -> {{0.8}}}], "Grid"]}}, 
-                 GridBoxAlignment -> {
-                  "Columns" -> {{Left}}, "Rows" -> {{Top}}}, AutoDelete -> 
-                 False, GridBoxItemSize -> {
-                  "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
-                 GridBoxSpacings -> {"Columns" -> {{1}}, "Rows" -> {{0}}}], 
-                "Grid"], Alignment -> Left, AppearanceElements -> None, 
-               ImageMargins -> {{5, 5}, {5, 5}}, ImageSizeAction -> 
-               "ResizeToFit"], LineIndent -> 0, StripOnInput -> False], {
-             FontFamily -> "Arial"}, Background -> Automatic, StripOnInput -> 
-             False], TraditionalForm]& ), Editable -> True, 
-          InterpretationFunction :> (RowBox[{"LineLegend", "[", 
-             RowBox[{
-               RowBox[{"{", 
-                 RowBox[{
-                   RowBox[{"Directive", "[", 
-                    RowBox[{
-                    RowBox[{"PointSize", "[", 
-                    FractionBox["1", "360"], "]"}], ",", 
-                    
-                    TemplateBox[<|"color" -> RGBColor[0.24, 0.6, 0.8]|>, 
-                    "RGBColorSwatchTemplate"], ",", 
-                    RowBox[{"AbsoluteThickness", "[", "2", "]"}]}], "]"}], 
-                   ",", 
-                   RowBox[{"Directive", "[", 
-                    RowBox[{
-                    RowBox[{"PointSize", "[", 
-                    FractionBox["1", "360"], "]"}], ",", 
-                    
-                    TemplateBox[<|"color" -> RGBColor[0.95, 0.627, 0.1425]|>, 
-                    "RGBColorSwatchTemplate"], ",", 
-                    RowBox[{"AbsoluteThickness", "[", "2", "]"}]}], "]"}], 
-                   ",", 
-                   RowBox[{"Directive", "[", 
-                    RowBox[{
-                    RowBox[{"PointSize", "[", 
-                    FractionBox["1", "360"], "]"}], ",", 
-                    
-                    TemplateBox[<|"color" -> RGBColor[0.455, 0.7, 0.21]|>, 
-                    "RGBColorSwatchTemplate"], ",", 
-                    RowBox[{"AbsoluteThickness", "[", "2", "]"}]}], "]"}]}], 
-                 "}"}], ",", 
-               RowBox[{"{", 
-                 RowBox[{#, ",", #2, ",", #3}], "}"}], ",", 
-               RowBox[{"LegendMarkers", "\[Rule]", 
-                 RowBox[{"{", 
-                   RowBox[{
-                    RowBox[{"{", 
-                    RowBox[{"False", ",", "Automatic"}], "}"}], ",", 
-                    RowBox[{"{", 
-                    RowBox[{"False", ",", "Automatic"}], "}"}], ",", 
-                    RowBox[{"{", 
-                    RowBox[{"False", ",", "Automatic"}], "}"}]}], "}"}]}], 
-               ",", 
-               RowBox[{"Joined", "\[Rule]", 
-                 RowBox[{"{", 
-                   RowBox[{"True", ",", "True", ",", "True"}], "}"}]}], ",", 
-               RowBox[{"LabelStyle", "\[Rule]", 
-                 RowBox[{"{", "}"}]}], ",", 
-               RowBox[{"LegendLayout", "\[Rule]", "\"Column\""}]}], "]"}]& )],
-          TraditionalForm], TraditionalForm]},
-      "Legended",
-      DisplayFunction->(FormBox[
-        GridBox[{{
-           TagBox[
-            ItemBox[
-             PaneBox[
-              TagBox[#, "SkipImageSizeLevel"], 
-              Alignment -> {Center, Baseline}, BaselinePosition -> Baseline], 
-             DefaultBaseStyle -> "Labeled"], "SkipImageSizeLevel"], 
-           ItemBox[#2, DefaultBaseStyle -> "LabeledLabel"]}}, 
-         GridBoxAlignment -> {"Columns" -> {{Center}}, "Rows" -> {{Center}}}, 
-         AutoDelete -> False, GridBoxItemSize -> Automatic, 
-         BaselinePosition -> {1, 1}], TraditionalForm]& ),
-      Editable->True,
-      InterpretationFunction->(FormBox[
-        RowBox[{"Legended", "(", 
-          RowBox[{#, ",", 
-            RowBox[{"Placed", "[", 
-              RowBox[{#2, ",", "After"}], "]"}]}], ")"}], 
-        TraditionalForm]& )], {134.93333333333334, -81.93333333333334}, {
-     Center, Center}, {253., 147.},
-     BaseStyle->{Graphics3DBoxOptions -> {SphericalRegion -> False}}], 
-    InsetBox[
-     TemplateBox[{
+              "]], FontSize -> 12]}, 
+           Annotation[#, "Charting`Private`Tag#3"]& ]}, {{}, {}}}, 
+        AspectRatio -> NCache[GoldenRatio^(-1), 0.6180339887498948], 
+        Axes -> {True, True}, AxesLabel -> {None, None}, AxesOrigin -> {0, 0},
+         BaseStyle -> {FontSize -> 12}, 
+        DefaultBaseStyle -> {"PlotGraphics", "Graphics"}, DisplayFunction -> 
+        Identity, Frame -> {{True, True}, {True, True}}, FrameLabel -> {{
+           FormBox[
+            TagBox["\"Population / balance value\"", HoldForm], 
+            TraditionalForm], None}, {
+           FormBox[
+            TagBox["\"Time (years)\"", HoldForm], TraditionalForm], None}}, 
+        FrameTicks -> {{Automatic, Automatic}, {Automatic, Automatic}}, 
+        GridLines -> {None, None}, GridLinesStyle -> Directive[
+          GrayLevel[0.5, 0.4]], 
+        ImagePadding -> {{39.087890625, 10.0107421875}, {35.8125, 
+         0.4999999999999716}}, ImageSize -> 400, 
+        Method -> {
+         "AxisPadding" -> Scaled[0.02], "DefaultBoundaryStyle" -> Automatic, 
+          "DefaultGraphicsInteraction" -> {
+           "Version" -> 1.2, "TrackMousePosition" -> {True, False}, 
+            "Effects" -> {
+             "Highlight" -> {"ratio" -> 2}, 
+              "HighlightPoint" -> {"ratio" -> 2}, 
+              "Droplines" -> {
+               "freeformCursorMode" -> True, 
+                "placement" -> {"x" -> "All", "y" -> "None"}}}}, 
+          "DefaultMeshStyle" -> AbsolutePointSize[6], "DefaultPlotStyle" -> {
+            Directive[
+             RGBColor[0.24, 0.6, 0.8], 
+             AbsoluteThickness[2]], 
+            Directive[
+             RGBColor[0.95, 0.627, 0.1425], 
+             AbsoluteThickness[2]], 
+            Directive[
+             RGBColor[0.455, 0.7, 0.21], 
+             AbsoluteThickness[2]], 
+            Directive[
+             RGBColor[0.922526, 0.385626, 0.209179], 
+             AbsoluteThickness[2]], 
+            Directive[
+             RGBColor[0.578, 0.51, 0.85], 
+             AbsoluteThickness[2]], 
+            Directive[
+             RGBColor[0.772079, 0.431554, 0.102387], 
+             AbsoluteThickness[2]], 
+            Directive[
+             RGBColor[0., 0.6, 0.6], 
+             AbsoluteThickness[2]], 
+            Directive[
+             RGBColor[0.9, 0.36, 0.684], 
+             AbsoluteThickness[2]], 
+            Directive[
+             RGBColor[0.56, 0.7, 0.], 
+             AbsoluteThickness[2]], 
+            Directive[
+             RGBColor[0.9, 0.54, 0.], 
+             AbsoluteThickness[2]], 
+            Directive[
+             RGBColor[0.585, 0.5976, 0.9], 
+             AbsoluteThickness[2]], 
+            Directive[
+             RGBColor[0.9, 0.45, 0.45], 
+             AbsoluteThickness[2]], 
+            Directive[
+             RGBColor[0.7632186717367254, 0.8174402144034898, 0.], 
+             AbsoluteThickness[2]], 
+            Directive[
+             RGBColor[
+             0.8554632469481959, 0.24885384718327969`, 0.8334053873948551], 
+             AbsoluteThickness[2]], 
+            Directive[
+             RGBColor[
+             0.032972823413648836`, 0.7396719749139476, 0.534700104525218], 
+             AbsoluteThickness[2]]}, "DomainPadding" -> Scaled[0.02], 
+          "RangePadding" -> Scaled[0.05], "OptimizePlotMarkers" -> True, 
+          "IncludeHighlighting" -> Automatic, "HighlightStyle" -> Automatic, 
+          "OptimizePlotMarkers" -> True, "IncludeHighlighting" -> 
+          "CurrentSet", "HighlightStyle" -> Automatic, "OptimizePlotMarkers" -> 
+          True, "CoordinatesToolOptions" -> {"DisplayFunction" -> ({
+              (Identity[#]& )[
+               Part[#, 1]], 
+              (Identity[#]& )[
+               Part[#, 2]]}& ), "CopiedValueFunction" -> ({
+              (Identity[#]& )[
+               Part[#, 1]], 
+              (Identity[#]& )[
+               Part[#, 2]]}& )}}, PlotInteractivity :> True, PlotLabel -> 
+        FormBox["\"1% more lions\"", TraditionalForm], 
+        PlotRange -> {{0., 800.}, {0, 2.5108317467845094`}}, 
+        PlotRangeClipping -> True, PlotRangePadding -> {{None, None}, {
+           Scaled[0.02], 
+           Scaled[0.05]}}, Ticks -> {Automatic, Automatic}], {
+       155., -110.00119641388692`}, 
+       ImageScaled[{0.5, 0.5}], {300., 209.52608840740365`}, 
+       BaseStyle -> {Graphics3DBoxOptions -> {SphericalRegion -> False}}], 
+      InsetBox[
        GraphicsBox[{{}, 
          InterpretationBox[{
            TagBox[{{}, {}, 
@@ -6642,7 +6464,8 @@ UnFxzTMtoPjY2WP9aXTQVrPCxF8LnIvUHtQH0Cha4Bh7raAW/A9HtSIO
                RGBColor[0.24, 0.6, 0.8], 
                PointSize[0.006944444444444445], 
                AbsoluteThickness[2], 
-               LineBox[CompressedData["
+               StyleBox[
+                LineBox[CompressedData["
 1:eJxV13c8lt/7AHCUTWQkQmZWyEiDnEtl75W99957z+yQlFRmaYoiUSglUlZo
 mM9jZMYzokj63T7fv379odf7de5zznWuM55zBJ0DTNyoKCgoxrE/u////38E
 tNXPcF7kxiK6Y+J8qpmSgIrf5Bvsv7mJmMo2GHz2EBCNQ5q28ck9YDnCZMJJ
@@ -6886,12 +6709,14 @@ xJLUJfBmIPxXXrA/FBffcgmKrnb37Frsk8qPNwL5UEmZ/J91n84MFgfmQ40m
 9f1RAKiJ/r9yfnGFG7nuhcArxfw/r8fw6/0shIIZ6v/MpX1tL2fiZdA8yfCf
 p93q3reLFMEskfY/X5vj9fWmugI05xn/swRzoB/fgysQwf2/ctO3DUlaVsVw
 UOZ/9a2PjQpxclyFw0n/K1d4XXHVavgqDIv9r/z/AIJoDkY=
-                "]]}, Annotation[#, "Charting`Private`Tag#1"]& ], 
+                 "]], FontSize -> 12]}, 
+              Annotation[#, "Charting`Private`Tag#1"]& ], 
              TagBox[{
                RGBColor[0.95, 0.627, 0.1425], 
                PointSize[0.006944444444444445], 
                AbsoluteThickness[2], 
-               LineBox[CompressedData["
+               StyleBox[
+                LineBox[CompressedData["
 1:eJw1V2VU1c3XBRVQBANE1McglRCQjnvvbw4qJUh3c+nublBSOhRQaVCQUhAR
 KQFFQjokBAlprqig9N/3wzsfZtZe6+zZe9Y6M2cOM9FR1fwQGRnZ+L/p/9b/
 H2Uy33zOlJLQdjf1bbbHi0jvV9fnO8UklNocr3j6yRbiOr/2Jf0ZCVEa3ZdT
@@ -7146,12 +6971,14 @@ gFewutF81G41AXDPxk16s9gFL3MIPo6xSAS7Ly8LM16ICl7e8L2s8DsRNBSF
 xK+UmQkyyj06whCUBPvnS787q8cLTpuXf2pgSwa6Y7TWhxYGBB/NXbSzOZQC
 AhtRTMxyd4Q4aZ3sLxWngF/zyouGzSQhtZbKYFmdVJB/PTPcsD0tpHtjlIXh
 zENIcXGvIbMnCAs2ZT/UGXgIFV/DaKsmMoT/B+JCgy0=
-                "]]}, Annotation[#, "Charting`Private`Tag#2"]& ], 
+                 "]], FontSize -> 12]}, 
+              Annotation[#, "Charting`Private`Tag#2"]& ], 
              TagBox[{
                RGBColor[0.455, 0.7, 0.21], 
                PointSize[0.006944444444444445], 
                AbsoluteThickness[2], 
-               LineBox[CompressedData["
+               StyleBox[
+                LineBox[CompressedData["
 1:eJw113dYj9//B/DSTqWJotS7QloaiNL9LKRUlLT3Htp7b23tIiEJfWxRKA3R
 kiiSKAnthHeTln53vtevP+p6XOfcZ7zO64xE7LyOO66hoaH5RP5a/fv/PxIW
 Gc9mt1OJhXbWg2Lnx4hC3mfOeRJUIv955lGuC/OEbGyTtvEOKsFofUpLX4kO
@@ -7394,7 +7221,8 @@ rP3PxwVGrlnXZ0Jgj80/Wz2lfhjenIWZZ/H/LPqdjZHlVBYSfMP++dFTxx73
 H1lYNvf+Z6HtCudPO2XDODjof54NE9KZycblB4H/vEHrLD1fdA6y7wb88zfH
 ey/qxHKx1Pm/8rNDm93d1uTh2dv/lUuwe3sI3sxDT/X/yg0aymM0TfORLvA/
 m+3sofDxnoGey/+sUF98xvTdGdhk/M//B2r+cJo=
-                "]]}, Annotation[#, "Charting`Private`Tag#3"]& ]}, {
+                 "]], FontSize -> 12]}, 
+              Annotation[#, "Charting`Private`Tag#3"]& ]}, {
             "WolframDynamicHighlight", <|
              "Label" -> {"XYLabel"}, "Ball" -> {"InterpolatedBall"}|>}], 
            StyleBox[
@@ -7409,7 +7237,7 @@ m+3sofDxnoGey/+sUF98xvTdGdhk/M//B2r+cJo=
                    Directive[
                     PointSize[0.006944444444444445], 
                     RGBColor[0.24, 0.6, 0.8], 
-                    AbsoluteThickness[2]], 
+                    AbsoluteThickness[2], FontSize -> 12], 
                    Line[CompressedData["
 1:eJxV13c8lt/7AHCUTWQkQmZWyEiDnEtl75W99957z+yQlFRmaYoiUSglUlZo
 mM9jZMYzokj63T7fv379odf7de5zznWuM55zBJ0DTNyoKCgoxrE/u////38E
@@ -7660,7 +7488,7 @@ UOZ/9a2PjQpxclyFw0n/K1d4XXHVavgqDIv9r/z/AIJoDkY=
                    Directive[
                     PointSize[0.006944444444444445], 
                     RGBColor[0.95, 0.627, 0.1425], 
-                    AbsoluteThickness[2]], 
+                    AbsoluteThickness[2], FontSize -> 12], 
                    Line[CompressedData["
 1:eJw1V2VU1c3XBRVQBANE1McglRCQjnvvbw4qJUh3c+nublBSOhRQaVCQUhAR
 KQFFQjokBAlprqig9N/3wzsfZtZe6+zZe9Y6M2cOM9FR1fwQGRnZ+L/p/9b/
@@ -7922,7 +7750,7 @@ zENIcXGvIbMnCAs2ZT/UGXgIFV/DaKsmMoT/B+JCgy0=
                    Directive[
                     PointSize[0.006944444444444445], 
                     RGBColor[0.455, 0.7, 0.21], 
-                    AbsoluteThickness[2]], 
+                    AbsoluteThickness[2], FontSize -> 12], 
                    Line[CompressedData["
 1:eJw113dYj9//B/DSTqWJotS7QloaiNL9LKRUlLT3Htp7b23tIiEJfWxRKA3R
 kiiSKAnthHeTln53vtevP+p6XOfcZ7zO64xE7LyOO66hoaH5RP5a/fv/PxIW
@@ -8174,21 +8002,21 @@ m+3sofDxnoGey/+sUF98xvTdGdhk/M//B2r+cJo=
                   "PlotRange" -> {{0., 800.}, {0, 10.77272853104185}}, 
                   "Frame" -> {{True, True}, {True, True}}, 
                   "AxesOrigin" -> {0, 0}, 
-                  "ImageSize" -> {360, 360/GoldenRatio}, 
-                  "Axes" -> {True, True}, "LabelStyle" -> {}, "AspectRatio" -> 
-                  GoldenRatio^(-1), "DefaultStyle" -> {
+                  "ImageSize" -> {400, 400/GoldenRatio}, 
+                  "Axes" -> {True, True}, "LabelStyle" -> {FontSize -> 12}, 
+                  "AspectRatio" -> GoldenRatio^(-1), "DefaultStyle" -> {
                     Directive[
                     PointSize[0.006944444444444445], 
                     RGBColor[0.455, 0.7, 0.21], 
-                    AbsoluteThickness[2]], 
+                    AbsoluteThickness[2], FontSize -> 12], 
                     Directive[
                     PointSize[0.006944444444444445], 
                     RGBColor[0.95, 0.627, 0.1425], 
-                    AbsoluteThickness[2]], 
+                    AbsoluteThickness[2], FontSize -> 12], 
                     Directive[
                     PointSize[0.006944444444444445], 
                     RGBColor[0.24, 0.6, 0.8], 
-                    AbsoluteThickness[2]]}, 
+                    AbsoluteThickness[2], FontSize -> 12]}, 
                   "HighlightLabelingFunctions" -> <|
                    "CoordinatesToolOptions" -> ({
                     (Identity[#]& )[
@@ -8209,21 +8037,21 @@ m+3sofDxnoGey/+sUF98xvTdGdhk/M//B2r+cJo=
                  "PlotRange" -> {{0., 800.}, {0, 10.77272853104185}}, 
                  "Frame" -> {{True, True}, {True, True}}, 
                  "AxesOrigin" -> {0, 0}, 
-                 "ImageSize" -> {360, 360/GoldenRatio}, 
-                 "Axes" -> {True, True}, "LabelStyle" -> {}, "AspectRatio" -> 
-                 GoldenRatio^(-1), "DefaultStyle" -> {
+                 "ImageSize" -> {400, 400/GoldenRatio}, 
+                 "Axes" -> {True, True}, "LabelStyle" -> {FontSize -> 12}, 
+                 "AspectRatio" -> GoldenRatio^(-1), "DefaultStyle" -> {
                    Directive[
                     PointSize[0.006944444444444445], 
                     RGBColor[0.455, 0.7, 0.21], 
-                    AbsoluteThickness[2]], 
+                    AbsoluteThickness[2], FontSize -> 12], 
                    Directive[
                     PointSize[0.006944444444444445], 
                     RGBColor[0.95, 0.627, 0.1425], 
-                    AbsoluteThickness[2]], 
+                    AbsoluteThickness[2], FontSize -> 12], 
                    Directive[
                     PointSize[0.006944444444444445], 
                     RGBColor[0.24, 0.6, 0.8], 
-                    AbsoluteThickness[2]]}, 
+                    AbsoluteThickness[2], FontSize -> 12]}, 
                  "HighlightLabelingFunctions" -> <|
                   "CoordinatesToolOptions" -> ({
                     (Identity[#]& )[
@@ -8246,7 +8074,7 @@ m+3sofDxnoGey/+sUF98xvTdGdhk/M//B2r+cJo=
                Directive[
                 PointSize[0.006944444444444445], 
                 RGBColor[0.24, 0.6, 0.8], 
-                AbsoluteThickness[2]], 
+                AbsoluteThickness[2], FontSize -> 12], 
                Line[CompressedData["
 1:eJxV13c8lt/7AHCUTWQkQmZWyEiDnEtl75W99957z+yQlFRmaYoiUSglUlZo
 mM9jZMYzokj63T7fv379odf7de5zznWuM55zBJ0DTNyoKCgoxrE/u////38E
@@ -8497,7 +8325,7 @@ UOZ/9a2PjQpxclyFw0n/K1d4XXHVavgqDIv9r/z/AIJoDkY=
                Directive[
                 PointSize[0.006944444444444445], 
                 RGBColor[0.95, 0.627, 0.1425], 
-                AbsoluteThickness[2]], 
+                AbsoluteThickness[2], FontSize -> 12], 
                Line[CompressedData["
 1:eJw1V2VU1c3XBRVQBANE1McglRCQjnvvbw4qJUh3c+nublBSOhRQaVCQUhAR
 KQFFQjokBAlprqig9N/3wzsfZtZe6+zZe9Y6M2cOM9FR1fwQGRnZ+L/p/9b/
@@ -8759,7 +8587,7 @@ zENIcXGvIbMnCAs2ZT/UGXgIFV/DaKsmMoT/B+JCgy0=
                Directive[
                 PointSize[0.006944444444444445], 
                 RGBColor[0.455, 0.7, 0.21], 
-                AbsoluteThickness[2]], 
+                AbsoluteThickness[2], FontSize -> 12], 
                Line[CompressedData["
 1:eJw113dYj9//B/DSTqWJotS7QloaiNL9LKRUlLT3Htp7b23tIiEJfWxRKA3R
 kiiSKAnthHeTln53vtevP+p6XOfcZ7zO64xE7LyOO66hoaH5RP5a/fv/PxIW
@@ -9010,21 +8838,21 @@ m+3sofDxnoGey/+sUF98xvTdGdhk/M//B2r+cJo=
              "PanelPlotLayout" -> <||>, 
               "PlotRange" -> {{0., 800.}, {0, 10.77272853104185}}, 
               "Frame" -> {{True, True}, {True, True}}, "AxesOrigin" -> {0, 0},
-               "ImageSize" -> {360, 360/GoldenRatio}, "Axes" -> {True, True}, 
-              "LabelStyle" -> {}, "AspectRatio" -> GoldenRatio^(-1), 
-              "DefaultStyle" -> {
+               "ImageSize" -> {400, 400/GoldenRatio}, "Axes" -> {True, True}, 
+              "LabelStyle" -> {FontSize -> 12}, "AspectRatio" -> 
+              GoldenRatio^(-1), "DefaultStyle" -> {
                 Directive[
                  PointSize[0.006944444444444445], 
                  RGBColor[0.455, 0.7, 0.21], 
-                 AbsoluteThickness[2]], 
+                 AbsoluteThickness[2], FontSize -> 12], 
                 Directive[
                  PointSize[0.006944444444444445], 
                  RGBColor[0.95, 0.627, 0.1425], 
-                 AbsoluteThickness[2]], 
+                 AbsoluteThickness[2], FontSize -> 12], 
                 Directive[
                  PointSize[0.006944444444444445], 
                  RGBColor[0.24, 0.6, 0.8], 
-                 AbsoluteThickness[2]]}, 
+                 AbsoluteThickness[2], FontSize -> 12]}, 
               "HighlightLabelingFunctions" -> <|
                "CoordinatesToolOptions" -> ({
                   (Identity[#]& )[
@@ -9040,6 +8868,7 @@ m+3sofDxnoGey/+sUF98xvTdGdhk/M//B2r+cJo=
            "DynamicHighlight"]], {{}, {}}}, AspectRatio -> 
         NCache[GoldenRatio^(-1), 0.6180339887498948], Axes -> {True, True}, 
         AxesLabel -> {None, None}, AxesOrigin -> {0, 0}, 
+        BaseStyle -> {FontSize -> 12}, 
         DefaultBaseStyle -> {"PlotGraphics", "Graphics"}, DisplayFunction -> 
         Identity, Frame -> {{True, True}, {True, True}}, FrameLabel -> {{
            FormBox[
@@ -9050,6 +8879,8 @@ m+3sofDxnoGey/+sUF98xvTdGdhk/M//B2r+cJo=
         FrameTicks -> {{Automatic, Automatic}, {Automatic, Automatic}}, 
         GridLines -> {None, None}, GridLinesStyle -> Directive[
           GrayLevel[0.5, 0.4]], 
+        ImagePadding -> {{35.75390625, 10.0107421875}, {35.8125, 
+         0.4999999999999716}}, ImageSize -> 400, 
         Method -> {
          "AxisPadding" -> Scaled[0.02], "DefaultBoundaryStyle" -> Automatic, 
           "DefaultGraphicsInteraction" -> {
@@ -9125,27 +8956,35 @@ m+3sofDxnoGey/+sUF98xvTdGdhk/M//B2r+cJo=
         PlotRange -> {{0., 800.}, {0, 10.77272853104185}}, PlotRangeClipping -> 
         True, PlotRangePadding -> {{None, None}, {
            Scaled[0.02], 
-           Scaled[0.05]}}, Ticks -> {Automatic, Automatic}], 
-       FormBox[
-        FormBox[
-         TemplateBox[{"\"Zebra\"", "\"Lions\"", "\"Hyenas\""}, "LineLegend", 
-          DisplayFunction -> (FormBox[
-            StyleBox[
-             StyleBox[
-              PaneBox[
+           Scaled[0.05]}}, Ticks -> {Automatic, Automatic}], {
+       465., -110.00119641388692`}, 
+       ImageScaled[{0.5, 0.5}], {300., 209.52608840740365`}, 
+       BaseStyle -> {
+        Graphics3DBoxOptions -> {SphericalRegion -> False}}]}, {}}, 
+    ImageSize -> {620., 220.00239282777383`}, 
+    Method -> {"IgnoreImageSizeAutomaticLimit" -> True}, 
+    PlotRange -> {{0, 620.}, {-220.00239282777383`, 0}}, PlotRangePadding -> 
+    Automatic], 
+   FormBox[
+    FormBox[
+     TemplateBox[{"\"Zebra\"", "\"Lions\"", "\"Hyenas\""}, "LineLegend", 
+      DisplayFunction -> (FormBox[
+        StyleBox[
+         StyleBox[
+          PaneBox[
+           TagBox[
+            GridBox[{{
                TagBox[
                 GridBox[{{
-                   TagBox[
-                    GridBox[{{
-                    GraphicsBox[{{
+                   GraphicsBox[{{
                     Directive[
                     EdgeForm[
                     Directive[
                     Opacity[0.3], 
                     GrayLevel[0]]], 
                     PointSize[0.5], 
-                    RGBColor[0.24, 0.6, 0.8], 
-                    AbsoluteThickness[2]], {
+                    AbsoluteThickness[1.6], 
+                    RGBColor[0.368417, 0.506779, 0.709798]], {
                     LineBox[{{0, 12.5}, {20, 12.5}}]}}, {
                     Directive[
                     EdgeForm[
@@ -9153,21 +8992,20 @@ m+3sofDxnoGey/+sUF98xvTdGdhk/M//B2r+cJo=
                     Opacity[0.3], 
                     GrayLevel[0]]], 
                     PointSize[0.5], 
-                    RGBColor[0.24, 0.6, 0.8], 
-                    AbsoluteThickness[2]], {}}}, AspectRatio -> Full, 
-                    ImageSize -> {20, 12.5}, PlotRangePadding -> None, 
-                    ImagePadding -> Automatic, 
-                    BaselinePosition -> (Scaled[0.18000000000000002`] -> 
-                    Baseline)], #}, {
-                    GraphicsBox[{{
+                    AbsoluteThickness[1.6], 
+                    RGBColor[0.368417, 0.506779, 0.709798]], {}}}, 
+                    AspectRatio -> Full, ImageSize -> {20, 12.5}, 
+                    PlotRangePadding -> None, ImagePadding -> Automatic, 
+                    BaselinePosition -> (Scaled[0.116] -> Baseline)], #, 
+                   GraphicsBox[{{
                     Directive[
                     EdgeForm[
                     Directive[
                     Opacity[0.3], 
                     GrayLevel[0]]], 
                     PointSize[0.5], 
-                    RGBColor[0.95, 0.627, 0.1425], 
-                    AbsoluteThickness[2]], {
+                    AbsoluteThickness[1.6], 
+                    RGBColor[0.880722, 0.611041, 0.142051]], {
                     LineBox[{{0, 12.5}, {20, 12.5}}]}}, {
                     Directive[
                     EdgeForm[
@@ -9175,21 +9013,20 @@ m+3sofDxnoGey/+sUF98xvTdGdhk/M//B2r+cJo=
                     Opacity[0.3], 
                     GrayLevel[0]]], 
                     PointSize[0.5], 
-                    RGBColor[0.95, 0.627, 0.1425], 
-                    AbsoluteThickness[2]], {}}}, AspectRatio -> Full, 
-                    ImageSize -> {20, 12.5}, PlotRangePadding -> None, 
-                    ImagePadding -> Automatic, 
-                    BaselinePosition -> (Scaled[0.18000000000000002`] -> 
-                    Baseline)], #2}, {
-                    GraphicsBox[{{
+                    AbsoluteThickness[1.6], 
+                    RGBColor[0.880722, 0.611041, 0.142051]], {}}}, 
+                    AspectRatio -> Full, ImageSize -> {20, 12.5}, 
+                    PlotRangePadding -> None, ImagePadding -> Automatic, 
+                    BaselinePosition -> (Scaled[0.116] -> Baseline)], #2, 
+                   GraphicsBox[{{
                     Directive[
                     EdgeForm[
                     Directive[
                     Opacity[0.3], 
                     GrayLevel[0]]], 
                     PointSize[0.5], 
-                    RGBColor[0.455, 0.7, 0.21], 
-                    AbsoluteThickness[2]], {
+                    AbsoluteThickness[1.6], 
+                    RGBColor[0.560181, 0.691569, 0.194885]], {
                     LineBox[{{0, 12.5}, {20, 12.5}}]}}, {
                     Directive[
                     EdgeForm[
@@ -9197,110 +9034,70 @@ m+3sofDxnoGey/+sUF98xvTdGdhk/M//B2r+cJo=
                     Opacity[0.3], 
                     GrayLevel[0]]], 
                     PointSize[0.5], 
-                    RGBColor[0.455, 0.7, 0.21], 
-                    AbsoluteThickness[2]], {}}}, AspectRatio -> Full, 
-                    ImageSize -> {20, 12.5}, PlotRangePadding -> None, 
-                    ImagePadding -> Automatic, 
-                    BaselinePosition -> (Scaled[0.18000000000000002`] -> 
-                    Baseline)], #3}}, 
-                    GridBoxAlignment -> {
-                    "Columns" -> {Center, Left}, "Rows" -> {{Baseline}}}, 
-                    AutoDelete -> False, 
-                    GridBoxDividers -> {
-                    "Columns" -> {{False}}, "Rows" -> {{False}}}, 
-                    GridBoxItemSize -> {
-                    "Columns" -> {{All}}, "Rows" -> {{All}}}, 
-                    GridBoxSpacings -> {
-                    "Columns" -> {{0.5}}, "Rows" -> {{0.8}}}], "Grid"]}}, 
+                    AbsoluteThickness[1.6], 
+                    RGBColor[0.560181, 0.691569, 0.194885]], {}}}, 
+                    AspectRatio -> Full, ImageSize -> {20, 12.5}, 
+                    PlotRangePadding -> None, ImagePadding -> Automatic, 
+                    BaselinePosition -> (Scaled[0.116] -> Baseline)], #3}}, 
                  GridBoxAlignment -> {
-                  "Columns" -> {{Left}}, "Rows" -> {{Top}}}, AutoDelete -> 
-                 False, GridBoxItemSize -> {
-                  "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
-                 GridBoxSpacings -> {"Columns" -> {{1}}, "Rows" -> {{0}}}], 
-                "Grid"], Alignment -> Left, AppearanceElements -> None, 
-               ImageMargins -> {{5, 5}, {5, 5}}, ImageSizeAction -> 
-               "ResizeToFit"], LineIndent -> 0, StripOnInput -> False], {
-             FontFamily -> "Arial"}, Background -> Automatic, StripOnInput -> 
-             False], TraditionalForm]& ), 
-          InterpretationFunction :> (RowBox[{"LineLegend", "[", 
+                  "Columns" -> {Center, Left}, "Rows" -> {{Baseline}}}, 
+                 AutoDelete -> False, 
+                 GridBoxDividers -> {
+                  "Columns" -> {{False}}, "Rows" -> {{False}}}, 
+                 GridBoxItemSize -> {"Columns" -> {{All}}, "Rows" -> {{All}}},
+                  GridBoxSpacings -> {"Columns" -> {{0.8, 0.5}}}], "Grid"]}}, 
+             GridBoxAlignment -> {"Columns" -> {{Left}}, "Rows" -> {{Top}}}, 
+             AutoDelete -> False, 
+             GridBoxDividers -> {"Columns" -> {{None}}, "Rows" -> {{None}}}, 
+             GridBoxItemSize -> {"Columns" -> {{All}}, "Rows" -> {{All}}}, 
+             GridBoxSpacings -> {"Columns" -> {{0}}, "Rows" -> {{1}}}], 
+            "Grid"], Alignment -> Left, AppearanceElements -> None, 
+           ImageMargins -> {{5, 5}, {5, 5}}, ImageSizeAction -> 
+           "ResizeToFit"], LineIndent -> 0, StripOnInput -> False], {
+         FontSize -> 12, FontFamily -> "Arial"}, Background -> Automatic, 
+         StripOnInput -> False], TraditionalForm]& ), 
+      InterpretationFunction :> (RowBox[{"LineLegend", "[", 
+         RowBox[{
+           RowBox[{"{", 
              RowBox[{
-               RowBox[{"{", 
-                 RowBox[{
-                   RowBox[{"Directive", "[", 
-                    RowBox[{
-                    RowBox[{"PointSize", "[", "0.006944444444444445`", "]"}], 
-                    ",", 
-                    
-                    TemplateBox[<|"color" -> RGBColor[0.24, 0.6, 0.8]|>, 
-                    "RGBColorSwatchTemplate"], ",", 
-                    RowBox[{"AbsoluteThickness", "[", "2", "]"}]}], "]"}], 
-                   ",", 
-                   RowBox[{"Directive", "[", 
-                    RowBox[{
-                    RowBox[{"PointSize", "[", "0.006944444444444445`", "]"}], 
-                    ",", 
-                    
-                    TemplateBox[<|"color" -> RGBColor[0.95, 0.627, 0.1425]|>, 
-                    "RGBColorSwatchTemplate"], ",", 
-                    RowBox[{"AbsoluteThickness", "[", "2", "]"}]}], "]"}], 
-                   ",", 
-                   RowBox[{"Directive", "[", 
-                    RowBox[{
-                    RowBox[{"PointSize", "[", "0.006944444444444445`", "]"}], 
-                    ",", 
-                    
-                    TemplateBox[<|"color" -> RGBColor[0.455, 0.7, 0.21]|>, 
-                    "RGBColorSwatchTemplate"], ",", 
-                    RowBox[{"AbsoluteThickness", "[", "2", "]"}]}], "]"}]}], 
-                 "}"}], ",", 
-               RowBox[{"{", 
-                 RowBox[{#, ",", #2, ",", #3}], "}"}], ",", 
-               RowBox[{"LegendMarkers", "\[Rule]", 
-                 RowBox[{"{", 
-                   RowBox[{
-                    RowBox[{"{", 
-                    RowBox[{"False", ",", "Automatic"}], "}"}], ",", 
-                    RowBox[{"{", 
-                    RowBox[{"False", ",", "Automatic"}], "}"}], ",", 
-                    RowBox[{"{", 
-                    RowBox[{"False", ",", "Automatic"}], "}"}]}], "}"}]}], 
-               ",", 
-               RowBox[{"Joined", "\[Rule]", 
-                 RowBox[{"{", 
-                   RowBox[{"True", ",", "True", ",", "True"}], "}"}]}], ",", 
-               RowBox[{"LabelStyle", "\[Rule]", 
-                 RowBox[{"{", "}"}]}], ",", 
-               RowBox[{"LegendLayout", "\[Rule]", "\"Column\""}]}], "]"}]& ), 
-          Editable -> True], TraditionalForm], TraditionalForm]},
-      "Legended",
-      DisplayFunction->(FormBox[
-        GridBox[{{
-           TagBox[
-            ItemBox[
-             PaneBox[
-              TagBox[#, "SkipImageSizeLevel"], 
-              Alignment -> {Center, Baseline}, BaselinePosition -> Baseline], 
-             DefaultBaseStyle -> "Labeled"], "SkipImageSizeLevel"], 
-           ItemBox[#2, DefaultBaseStyle -> "LabeledLabel"]}}, 
-         GridBoxAlignment -> {"Columns" -> {{Center}}, "Rows" -> {{Center}}}, 
-         AutoDelete -> False, GridBoxItemSize -> Automatic, 
-         BaselinePosition -> {1, 1}], TraditionalForm]& ),
-      Editable->True,
-      InterpretationFunction->(FormBox[
-        RowBox[{"Legended", "(", 
-          RowBox[{#, ",", 
-            RowBox[{"Placed", "[", 
-              RowBox[{#2, ",", "After"}], "]"}]}], ")"}], 
-        TraditionalForm]& )], {404.80000000000007, -81.93333333333334}, {
-     Center, Center}, {253.00000000000006, 147.},
-     BaseStyle->{Graphics3DBoxOptions -> {SphericalRegion -> False}}]}, {}},
-  ImageSize->900,
-  Method->{"IgnoreImageSizeAutomaticLimit" -> True},
-  PlotRange->{{0, 539.7333333333333}, {-163.86666666666667`, 0}},
-  PlotRangePadding->Automatic]], "Output",
- CellChangeTimes->{4.004185059714861*^9, 4.004185606975853*^9},
+               
+               TemplateBox[<|
+                "color" -> RGBColor[0.368417, 0.506779, 0.709798]|>, 
+                "RGBColorSwatchTemplate"], ",", 
+               
+               TemplateBox[<|
+                "color" -> RGBColor[0.880722, 0.611041, 0.142051]|>, 
+                "RGBColorSwatchTemplate"], ",", 
+               
+               TemplateBox[<|
+                "color" -> RGBColor[0.560181, 0.691569, 0.194885]|>, 
+                "RGBColorSwatchTemplate"]}], "}"}], ",", 
+           RowBox[{"{", 
+             RowBox[{#, ",", #2, ",", #3}], "}"}], ",", 
+           RowBox[{"LegendLayout", "\[Rule]", "\"Row\""}], ",", 
+           RowBox[{"LabelStyle", "\[Rule]", "12"}]}], "]"}]& ), Editable -> 
+      True], TraditionalForm], TraditionalForm]},
+  "Legended",
+  DisplayFunction->(GridBox[{{
+      TagBox[
+       ItemBox[
+        PaneBox[
+         TagBox[#, "SkipImageSizeLevel"], Alignment -> {Center, Baseline}, 
+         BaselinePosition -> Baseline], DefaultBaseStyle -> "Labeled"], 
+       "SkipImageSizeLevel"]}, {
+      ItemBox[#2, DefaultBaseStyle -> "LabeledLabel"]}}, 
+    GridBoxAlignment -> {"Columns" -> {{Center}}, "Rows" -> {{Center}}}, 
+    AutoDelete -> False, GridBoxItemSize -> Automatic, 
+    BaselinePosition -> {1, 1}]& ),
+  Editable->True,
+  InterpretationFunction->(RowBox[{"Legended", "[", 
+     RowBox[{#, ",", 
+       RowBox[{"Placed", "[", 
+         RowBox[{#2, ",", "Below"}], "]"}]}], "]"}]& )]], "Output",
+ CellChangeTimes->{4.004185059714861*^9, 4.004185606975853*^9, 
+  4.004185994568281*^9, 4.004186070808846*^9},
  CellLabel->
-  "Out[224]=",ExpressionUUID->"519c7a5d-911b-4038-a3dd-1d797a5551c6"]
+  "Out[237]=",ExpressionUUID->"69ff2e8e-d964-4f42-9833-667a1336f2d8"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -9316,13 +9113,13 @@ Cell[BoxData[
    "whoWinsPlot"}], "]"}]], "Input",
  CellChangeTimes->{{4.0041850826645193`*^9, 4.004185082664576*^9}},
  CellLabel->
-  "In[231]:=",ExpressionUUID->"5e496a5b-b1eb-4ddd-be80-0fbceca5f405"],
+  "In[238]:=",ExpressionUUID->"5e496a5b-b1eb-4ddd-be80-0fbceca5f405"],
 
 Cell[BoxData["\<\"/Users/judychourbaji/Desktop/DE4/M&S/Modelling and sim \
 coursework/figures/hyenas_who_wins.pdf\"\>"], "Output",
- CellChangeTimes->{4.004185633368161*^9},
+ CellChangeTimes->{4.004185633368161*^9, 4.004186124491737*^9},
  CellLabel->
-  "Out[231]=",ExpressionUUID->"55857288-9ba8-4801-bcef-2a453170f09d"]
+  "Out[238]=",ExpressionUUID->"fcc836ce-a14a-4242-9dde-74b19f5b7581"]
 }, Open  ]]
 }, Open  ]],
 
@@ -11461,9 +11258,9 @@ Cell[7319, 218, 280, 7, 35, "Output",ExpressionUUID->"deb8c069-b142-49ad-9ea6-04
 }, Open  ]],
 Cell[CellGroupData[{
 Cell[7648, 231, 157, 3, 66, "Section",ExpressionUUID->"62373839-0e88-4802-8187-97713a7b4401"],
-Cell[7808, 236, 282, 6, 55, "Text",ExpressionUUID->"3f3e6cb0-678e-4791-8f32-a3f046e92bd1"],
+Cell[7808, 236, 282, 6, 33, "Text",ExpressionUUID->"3f3e6cb0-678e-4791-8f32-a3f046e92bd1"],
 Cell[CellGroupData[{
-Cell[8115, 246, 2362, 68, 151, "Input",ExpressionUUID->"68cf7cb7-6cdf-4ea9-aa41-ab3fc46aa195"],
+Cell[8115, 246, 2362, 68, 90, "Input",ExpressionUUID->"68cf7cb7-6cdf-4ea9-aa41-ab3fc46aa195"],
 Cell[10480, 316, 57724, 1094, 245, "Output",ExpressionUUID->"0bd2908a-050f-469f-a122-ffd071a89bad"]
 }, Open  ]],
 Cell[CellGroupData[{
@@ -11475,39 +11272,39 @@ Cell[CellGroupData[{
 Cell[68972, 1438, 158, 3, 66, "Section",ExpressionUUID->"b1ddfe3c-4464-46cd-a24b-6bb7e9d2bfc9"],
 Cell[CellGroupData[{
 Cell[69155, 1445, 172, 3, 53, "Subsection",ExpressionUUID->"f18c7fcc-cec0-4422-944e-135188268016"],
-Cell[69330, 1450, 252, 6, 55, "Text",ExpressionUUID->"58da26eb-96ca-4ae3-9cad-b0e3fc55d047"],
+Cell[69330, 1450, 252, 6, 33, "Text",ExpressionUUID->"58da26eb-96ca-4ae3-9cad-b0e3fc55d047"],
 Cell[CellGroupData[{
 Cell[69607, 1460, 709, 20, 49, "Input",ExpressionUUID->"c0ae7023-c021-42f1-87b5-f1248416e0e8"],
 Cell[70319, 1482, 548, 13, 33, "Output",ExpressionUUID->"8abc9865-6cc2-4bac-b9ae-f8d75a5ff1bb"]
 }, Open  ]],
 Cell[70882, 1498, 234, 6, 33, "Text",ExpressionUUID->"f7e2d0e9-45ee-4abb-980c-443051f14169"],
 Cell[CellGroupData[{
-Cell[71141, 1508, 3698, 107, 315, "Input",ExpressionUUID->"5b97603d-e5c4-4bb8-a4eb-c42d45dbebb7"],
-Cell[74842, 1617, 456836, 7685, 290, "Output",ExpressionUUID->"519c7a5d-911b-4038-a3dd-1d797a5551c6"]
+Cell[71141, 1508, 3390, 95, 131, "Input",ExpressionUUID->"5b97603d-e5c4-4bb8-a4eb-c42d45dbebb7"],
+Cell[74534, 1605, 448127, 7494, 266, "Output",ExpressionUUID->"69ff2e8e-d964-4f42-9833-667a1336f2d8"]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[531715, 9307, 438, 11, 29, "Input",ExpressionUUID->"5e496a5b-b1eb-4ddd-be80-0fbceca5f405"],
-Cell[532156, 9320, 255, 4, 53, "Output",ExpressionUUID->"55857288-9ba8-4801-bcef-2a453170f09d"]
+Cell[522698, 9104, 438, 11, 29, "Input",ExpressionUUID->"5e496a5b-b1eb-4ddd-be80-0fbceca5f405"],
+Cell[523139, 9117, 277, 4, 33, "Output",ExpressionUUID->"fcc836ce-a14a-4242-9dde-74b19f5b7581"]
 }, Open  ]]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[532460, 9330, 169, 3, 53, "Subsection",ExpressionUUID->"d17f6b4e-d4c9-4d1b-87f3-0e9547950ca9"],
-Cell[532632, 9335, 324, 7, 55, "Text",ExpressionUUID->"3c08e312-01f9-4092-8270-c2b59227c6b6"],
+Cell[523465, 9127, 169, 3, 53, "Subsection",ExpressionUUID->"d17f6b4e-d4c9-4d1b-87f3-0e9547950ca9"],
+Cell[523637, 9132, 324, 7, 33, "Text",ExpressionUUID->"3c08e312-01f9-4092-8270-c2b59227c6b6"],
 Cell[CellGroupData[{
-Cell[532981, 9346, 1940, 54, 192, "Input",ExpressionUUID->"9561ad70-9642-4f43-a41a-68c8e4a48626"],
-Cell[534924, 9402, 194, 3, 33, "Output",ExpressionUUID->"8bb4f1d8-d31d-4f87-b195-44f07f70b865"],
-Cell[535121, 9407, 11537, 238, 243, "Output",ExpressionUUID->"20c07375-5531-41fd-9a4b-ebc8e9f213a0"]
+Cell[523986, 9143, 1940, 54, 151, "Input",ExpressionUUID->"9561ad70-9642-4f43-a41a-68c8e4a48626"],
+Cell[525929, 9199, 194, 3, 33, "Output",ExpressionUUID->"8bb4f1d8-d31d-4f87-b195-44f07f70b865"],
+Cell[526126, 9204, 11537, 238, 243, "Output",ExpressionUUID->"20c07375-5531-41fd-9a4b-ebc8e9f213a0"]
 }, Open  ]],
-Cell[546673, 9648, 224, 6, 33, "Text",ExpressionUUID->"4af2816d-298e-4ae3-ba9f-b47c4ca74e8e"],
+Cell[537678, 9445, 224, 6, 33, "Text",ExpressionUUID->"4af2816d-298e-4ae3-ba9f-b47c4ca74e8e"],
 Cell[CellGroupData[{
-Cell[546922, 9658, 1318, 38, 90, "Input",ExpressionUUID->"5c035f8f-8a2b-4951-a09c-23565f67747c"],
-Cell[548243, 9698, 87204, 1692, 283, "Output",ExpressionUUID->"839e0d3c-792a-490d-98d9-3c3018e1216b"]
+Cell[537927, 9455, 1318, 38, 90, "Input",ExpressionUUID->"5c035f8f-8a2b-4951-a09c-23565f67747c"],
+Cell[539248, 9495, 87204, 1692, 283, "Output",ExpressionUUID->"839e0d3c-792a-490d-98d9-3c3018e1216b"]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[635484, 11395, 440, 11, 49, "Input",ExpressionUUID->"15312354-ea6c-4351-965d-24fefbeb34ab"],
-Cell[635927, 11408, 261, 4, 53, "Output",ExpressionUUID->"844d9808-3f1a-439a-8da9-aacc0b07b721"]
+Cell[626489, 11192, 440, 11, 49, "Input",ExpressionUUID->"15312354-ea6c-4351-965d-24fefbeb34ab"],
+Cell[626932, 11205, 261, 4, 53, "Output",ExpressionUUID->"844d9808-3f1a-439a-8da9-aacc0b07b721"]
 }, Open  ]],
-Cell[636203, 11415, 152, 3, 29, "Input",ExpressionUUID->"aef3e81d-5869-482b-a017-9e577bc6218d"]
+Cell[627208, 11212, 152, 3, 29, "Input",ExpressionUUID->"aef3e81d-5869-482b-a017-9e577bc6218d"]
 }, Open  ]]
 }, Open  ]]
 }, Open  ]]
