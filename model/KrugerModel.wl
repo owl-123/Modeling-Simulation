@@ -94,13 +94,11 @@ q = lionKillShare mHtot/Lstar3;     (* lions cause 71% of hyena deaths at balanc
 
 
 (* Rain follows a smooth cycle: about 10 wet years then 10 dry years (Mills et al. 1995).
-   Rain changes two things: how much grass there is (K) and how easily lions catch
-   zebra in tall grass (aL). Hyenas hunt by chasing in the open, so their attack rate
-   is left unchanged. *)
+   Rain changes two things: how much grass there is (K) and how easily lions catchzebra in tall grass (aL). Hyenas hunt by chasing in the open, so their attack rateis left unchanged. *)
 
 rainPeriod = 20.;   (* years per wet + dry cycle (Mills et al. 1995) *)
 epsK = 0.05;        (* ASSUMED: rain changes K by +/-5%; varied 0-0.2 *)
-epsA = 0.5;         (* ASSUMED: rain changes the lion attack rate by +/-50%; varied 0-0.9 *)
+epsA = 0.5;         (* ASSUMED: rain changes the lion attack ate by +/-50%; varied 0-0.9 *)
 
 (* Stage 2 model: the Stage 1 three-species model with K and aL following the rain.
    R = +1 is the wettest year, R = -1 the driest. *)
@@ -116,6 +114,26 @@ rainModel = Function[{K0, eK, eA, T, rr},
      {r Z (1 - Z/Kt) - gL L - gH H,
       eL (1 - p) gL L - (1 - rr) mL L - rr mL/Lstar3 L^2,
       eH (gH H + p gL L) - (1 - lionKillShare - rr) mHtot H - q L H - rr mHtot/Hstar3 H^2}]]];
+
+
+(* ::Section:: *)
+(*Stage 2 what-if: can rain make the system chaotic?*)
+
+
+(* Zebra and lions only (Stage 0 model), with more grass than Kruger (above the Hopf point, where the model already cycles), shaken by the same 20-year rain. *)
+
+Kwhatif = 130000.;   (* ASSUMED: well above Kcrit = 82,723, outside Kruger's range *)
+eKwhatif = 0.2;      (* ASSUMED: rain changes grass by +/-20% *)
+eAwhatif = 0.3;      (* ASSUMED: rain changes lion hunting by +/-30% *)
+
+rainZebraLions = Function[{K0, eK, eA, T},
+   Function[{t, Z, L},
+    Module[{R, Kt, aLt},
+     R = Sin[2 Pi t/T];
+     Kt = K0 (1 + eK R);
+     aLt = aL (1 + eA R);
+     {r Z (1 - Z/Kt) - aLt Z L/(1 + aLt hL Z),
+      eL aLt Z L/(1 + aLt hL Z) - mL L}]]];
 
 
 (* ::Section:: *)
