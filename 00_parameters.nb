@@ -10,10 +10,10 @@
 NotebookFileLineBreakTest
 NotebookFileLineBreakTest
 NotebookDataPosition[       154,          7]
-NotebookDataLength[     74183,       1494]
-NotebookOptionsPosition[     71947,       1447]
-NotebookOutlinePosition[     72342,       1463]
-CellTagsIndexPosition[     72299,       1460]
+NotebookDataLength[     86774,       1859]
+NotebookOptionsPosition[     84529,       1812]
+NotebookOutlinePosition[     84924,       1828]
+CellTagsIndexPosition[     84881,       1825]
 WindowFrame->Normal*)
 
 (* Beginning of Notebook Content *)
@@ -1379,9 +1379,248 @@ are calibrated so the balance point matches Kruger.\
 \>", "Text",
  CellChangeTimes->{{4.003998739380368*^9, 4.003998788728301*^9}, {
   4.003999688401515*^9, 4.003999712505233*^9}, {4.004184344802717*^9, 
-  4.004184345377501*^9}, {4.004267187777916*^9, 
-  4.0042671891123667`*^9}},ExpressionUUID->"b175bd00-cd96-4adc-a2a3-\
+  4.004184345377501*^9}, {4.004267098414131*^9, 4.004267099058275*^9}, {
+  4.0042671711144123`*^9, 4.004267173966526*^9}, {4.004267243765357*^9, 
+  4.004267247831987*^9}},ExpressionUUID->"b175bd00-cd96-4adc-a2a3-\
 c648c4ef3c59"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Hyenas", "Section",
+ CellChangeTimes->{{4.0042672251934433`*^9, 
+  4.004267226821574*^9}},ExpressionUUID->"236b7775-1fbb-470f-be48-\
+0625831ac5e8"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", "DATA", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"hyenaIntake", "=", "3.9"}], ";"}], "  ", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{
+     "kg", " ", "meat", " ", "per", " ", "hyena", " ", "per", " ", "day"}], ",", 
+     RowBox[{"3.8", "-", 
+      RowBox[{"4.0", " ", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"Henschel", "&"}], " ", "Tilson", " ", "1988"}], ")"}]}]}]}],
+     "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"hyenaMax", "=", "8.7"}], ";"}], "     ", 
+   RowBox[{"(*", 
+    RowBox[{
+    "kg", " ", "per", " ", "night", " ", "at", " ", "large", " ", "carcasses",
+      " ", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"Henschel", "&"}], " ", "Tilson", " ", "1988"}], ")"}]}], 
+    "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"lionMax", "=", "10"}], ";"}], "       ", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"kg", " ", "per", " ", "lion", " ", "per", " ", "day"}], ",", 
+     RowBox[{
+      RowBox[{"top", " ", "of", " ", "the", " ", "5"}], "-", 
+      RowBox[{"10", " ", "kg", " ", "range", " ", 
+       RowBox[{"(", 
+        RowBox[{"Lion", " ", "Landscapes", " ", 
+         RowBox[{"n", ".", "d", "."}]}], ")"}]}]}]}], "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"phiStar", "=", "0.2"}], ";"}], "      ", 
+   RowBox[{"(*", 
+    RowBox[{
+    "share", " ", "of", " ", "lion", " ", "kills", " ", "lost", " ", "to", " ",
+      "hyenas", " ", 
+     RowBox[{"(", 
+      RowBox[{"Cooper", " ", "1991"}], ")"}]}], "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"huntShareH", "=", "0.5"}], ";"}], "   ", 
+   RowBox[{"(*", 
+    RowBox[{
+    "hyenas", " ", "hunt", " ", "half", " ", "their", " ", "food", " ", "in", 
+     " ", "Kruger", " ", 
+     RowBox[{"(", 
+      RowBox[{"Pereira", " ", "et", " ", 
+       RowBox[{"al", ".", "2013"}]}], ")"}]}], "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"lionKillShare", "=", "0.71"}], ";"}], " ", 
+   RowBox[{"(*", 
+    RowBox[{
+    "share", " ", "of", " ", "hyena", " ", "deaths", " ", "caused", " ", "by",
+      " ", "lions", " ", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"Trinkel", "&"}], " ", "Kastberger", " ", "2005"}], ")"}]}], 
+    "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"mHtot", "=", 
+     RowBox[{"-", 
+      RowBox[{"Log", "[", "0.86", "]"}]}]}], ";"}], " ", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"hyena", " ", "adult", " ", "survival", " ", "0.86", " ", 
+      RowBox[{"(", 
+       RowBox[{"Martens", " ", "et", " ", 
+        RowBox[{"al", ".", "2025"}]}], ")"}]}], ",", 
+     RowBox[{"as", " ", "a", " ", "death", " ", "rate"}]}], "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"rho", "=", "0.25"}], ";"}], "         ", 
+   RowBox[{"(*", 
+    RowBox[{
+    "ASSUMED", " ", "share", " ", "of", " ", "deaths", " ", "from", " ", 
+     "fights", " ", "within", " ", "the", " ", "species"}], "*)"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", 
+    RowBox[{"FOOD", " ", "AT", " ", "BALANCE"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"B", "=", 
+     RowBox[{"r", " ", "Zstar", " ", 
+      RowBox[{"(", 
+       RowBox[{"1", "-", 
+        RowBox[{"Zstar", "/", "K"}]}], ")"}]}]}], ";"}], "              ", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"zebra", " ", "born", " ", "per", " ", "year"}], "=", 
+     RowBox[{"zebra", " ", "eaten", " ", "per", " ", "year"}]}], "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"CH", "=", 
+     RowBox[{"hyenaIntake", " ", 
+      RowBox[{"365", "/", "zebraMass"}]}]}], ";"}], "          ", 
+   RowBox[{"(*", 
+    RowBox[{
+    "zebra", " ", "eaten", " ", "per", " ", "hyena", " ", "per", " ", 
+     "year"}], "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"fL3", "=", 
+     RowBox[{"Cstar", "/", 
+      RowBox[{"(", 
+       RowBox[{"1", "-", "phiStar"}], ")"}]}]}], ";"}], "               ", 
+   RowBox[{"(*", 
+    RowBox[{
+    "zebra", " ", "killed", " ", "per", " ", "lion", " ", "per", " ", 
+     "year"}], "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"fH3", "=", 
+     RowBox[{"huntShareH", " ", "CH"}]}], ";"}], "                     ", 
+   RowBox[{"(*", 
+    RowBox[{
+    "zebra", " ", "killed", " ", "per", " ", "hyena", " ", "per", " ", 
+     "year"}], "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"ratioHL", "=", 
+     RowBox[{"phiStar", " ", 
+      RowBox[{"fL3", "/", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{"1", "-", "huntShareH"}], ")"}], " ", "CH"}], ")"}]}]}]}], 
+    ";"}], "  ", 
+   RowBox[{"(*", 
+    RowBox[{"hyenas", " ", "per", " ", "lion"}], "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"Lstar3", "=", 
+     RowBox[{"B", "/", 
+      RowBox[{"(", 
+       RowBox[{"fL3", "+", 
+        RowBox[{"ratioHL", " ", "fH3"}]}], ")"}]}]}], ";"}], "          ", 
+   RowBox[{"(*", 
+    RowBox[{"lions", " ", "at", " ", "balance"}], "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"Hstar3", "=", 
+     RowBox[{"ratioHL", " ", "Lstar3"}]}], ";"}], "                 ", 
+   RowBox[{"(*", 
+    RowBox[{"hyenas", " ", "at", " ", "balance"}], "*)"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", 
+    RowBox[{"CALIBRATED", " ", "PARAMETERS"}], "*)"}], "\[IndentingNewLine]", 
+   
+   RowBox[{
+    RowBox[{"hL3", "=", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"1", "-", "phiStar"}], ")"}], " ", 
+      RowBox[{
+       RowBox[{"zebraMass", "/", "lionMax"}], "/", "365"}]}]}], ";"}], "  ", 
+   RowBox[{"(*", 
+    RowBox[{
+    "lion", " ", "eats", " ", "only", " ", "its", " ", "share", " ", "of", " ",
+      "each", " ", "kill"}], "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"hH", "=", 
+     RowBox[{
+      RowBox[{"zebraMass", "/", "hyenaMax"}], "/", "365"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"aL3", "=", 
+     RowBox[{"fL3", "/", 
+      RowBox[{"(", 
+       RowBox[{"Zstar", " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", 
+          RowBox[{"hL3", " ", "fL3"}]}], ")"}]}], ")"}]}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"aH", "=", 
+     RowBox[{"fH3", "/", 
+      RowBox[{"(", 
+       RowBox[{"Zstar", " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", 
+          RowBox[{"hH", " ", "fH3"}]}], ")"}]}], ")"}]}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"s", "=", 
+     RowBox[{
+      RowBox[{"phiStar", "/", 
+       RowBox[{"(", 
+        RowBox[{"1", "-", "phiStar"}], ")"}]}], "/", "Hstar3"}]}], ";"}], 
+   "        ", 
+   RowBox[{"(*", 
+    RowBox[{
+    "so", " ", "hyenas", " ", "take", " ", "phiStar", " ", "of", " ", "lion", 
+     " ", "kills"}], "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"eH", "=", 
+     RowBox[{"mHtot", "/", "CH"}]}], ";"}], "                            ", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"hyena", " ", "births"}], "=", 
+     RowBox[{"deaths", " ", "at", " ", "balance"}]}], "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"q", "=", 
+     RowBox[{"lionKillShare", " ", 
+      RowBox[{"mHtot", "/", "Lstar3"}]}]}], ";"}], "           ", 
+   RowBox[{"(*", 
+    RowBox[{
+    "lions", " ", "cause", " ", "71", "%", " ", "of", " ", "hyena", " ", 
+     "deaths"}], "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"cL", "=", 
+     RowBox[{"rho", " ", 
+      RowBox[{"mL", "/", "Lstar3"}]}]}], ";", 
+    RowBox[{"mL0", "=", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"1", "-", "rho"}], ")"}], " ", "mL"}]}], ";"}], "  ", 
+   RowBox[{"(*", 
+    RowBox[{"split", " ", "lion", " ", 
+     RowBox[{"deaths", ":", 
+      RowBox[{"territorial", "/", "other"}]}]}], "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"cH", "=", 
+     RowBox[{"rho", " ", 
+      RowBox[{"mHtot", "/", "Hstar3"}]}]}], ";", 
+    RowBox[{"mH0", "=", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"1", "-", "lionKillShare", "-", "rho"}], ")"}], " ", 
+      "mHtot"}]}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{"{", 
+    RowBox[{
+    "Lstar3", ",", "Hstar3", ",", "aL3", ",", "hL3", ",", "aH", ",", "hH", ",",
+      "s", ",", "eH", ",", "q"}], "}"}]}]}]], "Input",ExpressionUUID->\
+"0276a9d2-3667-4f42-b2f9-b1eec8f0f900"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -1488,12 +1727,16 @@ Cell[65405, 1287, 343, 7, 33, "Text",ExpressionUUID->"39533fbc-48de-4362-bce3-25
 Cell[65751, 1296, 1770, 52, 90, "Input",ExpressionUUID->"458b48b5-9dde-47d1-80c6-5d7c65f2b1cd"]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[67558, 1353, 157, 3, 66, "Section",ExpressionUUID->"3b0dd631-417b-45db-9318-dd4dc4e1090d"],
-Cell[67718, 1358, 1469, 25, 274, "Text",ExpressionUUID->"b175bd00-cd96-4adc-a2a3-c648c4ef3c59"]
+Cell[72034, 1479, 157, 3, 66, "Section",ExpressionUUID->"3b0dd631-417b-45db-9318-dd4dc4e1090d"],
+Cell[72194, 1484, 1564, 26, 274, "Text",ExpressionUUID->"b175bd00-cd96-4adc-a2a3-c648c4ef3c59"]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[69224, 1388, 155, 3, 66, "Section",ExpressionUUID->"06c3070b-17f4-4e40-980a-98c8a7d70d17"],
-Cell[69382, 1393, 2537, 50, 449, "Text",ExpressionUUID->"09a394e4-fcf1-464f-88ec-5f63d1ecb68c"]
+Cell[73795, 1515, 153, 3, 66, "Section",ExpressionUUID->"236b7775-1fbb-470f-be48-0625831ac5e8"],
+Cell[73951, 1520, 7818, 228, 642, "Input",ExpressionUUID->"0276a9d2-3667-4f42-b2f9-b1eec8f0f900"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[81806, 1753, 155, 3, 66, "Section",ExpressionUUID->"06c3070b-17f4-4e40-980a-98c8a7d70d17"],
+Cell[81964, 1758, 2537, 50, 470, "Text",ExpressionUUID->"09a394e4-fcf1-464f-88ec-5f63d1ecb68c"]
 }, Open  ]]
 }, Open  ]]
 }
