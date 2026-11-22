@@ -137,6 +137,29 @@ rainZebraLions = Function[{K0, eK, eA, T},
 
 
 (* ::Section:: *)
+(*Stage 3: random droughts*)
+
+
+droughtProb = 0.1;   (* chance that a year is a drought: about one per decade, assumed, varied 0.05-0.2 *)
+droughtLoss = 0.5;   (* share of grass (K) lost in a drought year, assumed, varied 0.2-0.8 *)
+
+(* The rain model, plus a list `dry` of 0s and 1s: 1 means that year is a drought *)
+droughtModel = Function[{K0, eK, eA, T, rr, dLoss, dry},
+  Function[{t, Z, L, H}, Module[{R, D, Kt, aLt, gL, gH, p},
+    R = Sin[2 Pi t/T];
+    D = dry[[Min[Floor[t + 10^-6] + 1, Length[dry]]]];
+    Kt = K0 (1 + eK R) (1 - dLoss D);
+    aLt = aL3 (1 + eA R);
+    gL = aLt Z/(1 + aLt hL3 Z); gH = aH Z/(1 + aH hH Z); p = s H/(1 + s H);
+    {r Z (1 - Z/Kt) - gL L - gH H,
+     eL (1 - p) gL L - (1 - rr) mL L - rr mL/Lstar3 L^2,
+     eH (gH H + p gL L) - (1 - lionKillShare - rr) mHtot H - q L H - rr mHtot/Hstar3 H^2}]]];
+
+(* Which years are droughts: the same seed always gives the same years *)
+droughtYears[seed_, prob_, n_] := BlockRandom[SeedRandom[seed]; RandomChoice[{prob, 1 - prob} -> {1, 0}, n]];
+
+
+(* ::Section:: *)
 (* The models *)
 
 
