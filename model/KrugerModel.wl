@@ -57,7 +57,7 @@ hyenaIntake = 3.9;     (* kg meat per hyena per day, 3.8-4.0 (Henschel & Tilson 
 hyenaMax = 8.7;        (* kg per hyena per night at large carcasses (Henschel & Tilson 1988) *)
 lionMax = 10;          (* kg per lion per day, top of the 5-10 kg range (Lion Landscapes n.d.) *)
 phiStar = 0.2;         (* share of lion kills lost to hyenas (Cooper 1991) *)
-huntShareH = 0.5;      (* hyenas hunt half their food in Kruger (Pereira et al.) - CHECK Table 1 *)
+huntShareH = 0.5;      (* hyenas hunt half their food in Kruger (Pereira et al.), table 1 *)
 lionKillShare = 0.71;  (* share of hyena deaths caused by lions (Trinkel & Kastberger 2005) *)
 mHtot = -Log[0.86];    (* hyena death rate from adult survival 0.86 (Martens et al. 2025) *)
 rho = 0.25;            (* ASSUMED share of deaths from fights within the species; must stay below 0.29 *)
@@ -94,11 +94,11 @@ q = lionKillShare mHtot/Lstar3;     (* lions cause 71% of hyena deaths at balanc
 
 
 (* Rain follows a smooth cycle: about 10 wet years then 10 dry years (Mills et al. 1995).
-   Rain changes two things: how much grass there is (K) and how easily lions catchzebra in tall grass (aL). Hyenas hunt by chasing in the open, so their attack rateis left unchanged. *)
+   Rain changes two things: how much grass there is (K) and how easily lions catch zebra in tall grass (aL). Hyenas hunt by chasing in the open, so their attack rate is left unchanged. *)
 
 rainPeriod = 20.;   (* years per wet + dry cycle (Mills et al. 1995) *)
 epsK = 0.05;        (* ASSUMED: rain changes K by +/-5%; varied 0-0.2 *)
-epsA = 0.5;         (* ASSUMED: rain changes the lion attack ate by +/-50%; varied 0-0.9 *)
+epsA = 0.5;         (* ASSUMED: rain changes the lion attack rate by +/-50%; varied 0-0.9 *)
 
 (* Stage 2 model: the Stage 1 three-species model with K and aL following the rain.
    R = +1 is the wettest year, R = -1 the driest. *)
