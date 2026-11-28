@@ -10,10 +10,10 @@
 NotebookFileLineBreakTest
 NotebookFileLineBreakTest
 NotebookDataPosition[       154,          7]
-NotebookDataLength[    215133,       4513]
-NotebookOptionsPosition[    211976,       4458]
-NotebookOutlinePosition[    212370,       4474]
-CellTagsIndexPosition[    212327,       4471]
+NotebookDataLength[    215794,       4531]
+NotebookOptionsPosition[    212635,       4476]
+NotebookOutlinePosition[    213029,       4492]
+CellTagsIndexPosition[    212986,       4489]
 WindowFrame->Normal*)
 
 (* Beginning of Notebook Content *)
@@ -38,7 +38,7 @@ Cell[BoxData[{
   RowBox[{"Get", "[", "\"\<model/KrugerModel.wl\>\"", "]"}], ";", 
   RowBox[{"Get", "[", "\"\<model/Solvers.wl\>\"", "]"}], ";"}]}], "Input",
  CellChangeTimes->{4.004595384237945*^9},
- CellLabel->"In[1]:=",ExpressionUUID->"cff3b3f7-94dc-4457-8ef4-af96fda03347"],
+ CellLabel->"In[51]:=",ExpressionUUID->"cff3b3f7-94dc-4457-8ef4-af96fda03347"],
 
 Cell["\<\
 one function that runs a 100-year park under a management policy, with the \
@@ -82,7 +82,7 @@ Cell[BoxData[{
      RowBox[{"\"\<wA\>\"", "->", "0"}]}], "|>"}]}], ";"}]}], "Input",
  CellChangeTimes->{
   4.00459540279733*^9, {4.004866222850628*^9, 4.004866226243259*^9}},
- CellLabel->"In[3]:=",ExpressionUUID->"42aff6d9-72e1-4d0e-b367-4a58437b3654"],
+ CellLabel->"In[53]:=",ExpressionUUID->"42aff6d9-72e1-4d0e-b367-4a58437b3654"],
 
 Cell["\<\
 Check: with no management, this should give exactly the drought model from \
@@ -118,24 +118,25 @@ Cell[BoxData[
      RowBox[{"-", "1"}], ",", "2"}], "]"}], "]"}]}]], "Input",
  CellChangeTimes->{
   4.00459542569387*^9, {4.004866322469804*^9, 4.0048663243317842`*^9}},
- CellLabel->"In[6]:=",ExpressionUUID->"8ed17563-47fe-4631-b2a8-c9658304bf0b"],
+ CellLabel->"In[56]:=",ExpressionUUID->"8ed17563-47fe-4631-b2a8-c9658304bf0b"],
 
 Cell[BoxData[
  RowBox[{"{", 
   RowBox[{"0.`", ",", "0.`", ",", "0.`"}], "}"}]], "Output",
  CellChangeTimes->{4.004595427145939*^9, 4.0048662888039017`*^9, 
-  4.004866340827469*^9},
- CellLabel->"Out[6]=",ExpressionUUID->"e1c02138-1b21-4272-8b6b-dba36a82d1f8"]
+  4.004866340827469*^9, 4.004868288657452*^9},
+ CellLabel->"Out[56]=",ExpressionUUID->"a18993f0-3b8c-44bf-ac9c-32c7b0b7faf3"]
 }, Open  ]],
 
 Cell["\<\
-The five policies we compare. The one-off cull removes 18% of lions in one \
+The five policies we compare. The one-off cull removes 8% of lions in one \
 year, as in the 1974\[Dash]75 experiment (62 of 347 lions). A cull rate c \
 removes a fraction 1 \[Minus] e^(\[Minus]c) a year, so c = \[Minus]ln(0.82) \
-removes 18%\
+removes 8%\
 \>", "Text",
  CellChangeTimes->{
-  4.004595437020336*^9},ExpressionUUID->"f574aac2-624e-407c-bf7c-\
+  4.004595437020336*^9, {4.004868225516584*^9, 
+   4.004868229619927*^9}},ExpressionUUID->"f574aac2-624e-407c-bf7c-\
 469bccec8448"],
 
 Cell[BoxData[
@@ -144,13 +145,13 @@ Cell[BoxData[
    RowBox[{"<|", 
     RowBox[{
      RowBox[{"\"\<Do nothing\>\"", "->", "none"}], ",", 
-     RowBox[{"\"\<One-off cull (18%)\>\"", "->", 
+     RowBox[{"\"\<One-off cull (8%)\>\"", "->", 
       RowBox[{"<|", 
        RowBox[{"none", ",", 
         RowBox[{"\"\<cull\>\"", "->", 
          RowBox[{"-", 
           RowBox[{"Log", "[", 
-           RowBox[{"1", "-", "0.18"}], "]"}]}]}], ",", 
+           RowBox[{"1", "-", "0.08"}], "]"}]}]}], ",", 
         RowBox[{"\"\<cullEnd\>\"", "->", "1"}]}], "|>"}]}], ",", 
      RowBox[{"\"\<Cull 10% a year for 10 years\>\"", "->", 
       RowBox[{"<|", 
@@ -169,8 +170,9 @@ Cell[BoxData[
          RowBox[{"-", "0.1"}]}], ",", 
         RowBox[{"\"\<wA\>\"", "->", 
          RowBox[{"-", "0.1"}]}]}], "|>"}]}]}], "|>"}]}], ";"}]], "Input",
- CellChangeTimes->{4.004595445300795*^9},
- CellLabel->"In[7]:=",ExpressionUUID->"d120e844-c3cd-411a-ade8-c80fca443f1d"],
+ CellChangeTimes->{
+  4.004595445300795*^9, {4.004868224067067*^9, 4.004868252009358*^9}},
+ CellLabel->"In[57]:=",ExpressionUUID->"d120e844-c3cd-411a-ade8-c80fca443f1d"],
 
 Cell["\<\
 Let\[CloseCurlyQuote]s test what happens if water points mainly help lions \
@@ -207,7 +209,7 @@ Cell[BoxData[{
         RowBox[{"1", ",", "nRuns"}], "}"}]}], "]"}]}], "]"}]}], 
   ";"}]}], "Input",
  CellChangeTimes->{4.004595970784152*^9, 4.004866403080028*^9},
- CellLabel->"In[32]:=",ExpressionUUID->"1743ec9c-e8ed-4dad-a998-48e840c5ef7d"],
+ CellLabel->"In[58]:=",ExpressionUUID->"1743ec9c-e8ed-4dad-a998-48e840c5ef7d"],
 
 Cell["\<\
 Every policy faces the same 200 drought sequences. For each run we keep the \
@@ -299,7 +301,7 @@ Cell[BoxData[{
              "done"}], ")"}]}], "]"}], ",", "\"\<?\>\""}], "]"}], 
        ",", "\"\< s left\>\""}], "}"}], "]"}]}], "]"}], ";"}]}], "Input",
  CellChangeTimes->{4.004595467665962*^9},
- CellLabel->"In[10]:=",ExpressionUUID->"c1d2b298-1ab4-4f68-b11f-b8658abe7e76"],
+ CellLabel->"In[60]:=",ExpressionUUID->"c1d2b298-1ab4-4f68-b11f-b8658abe7e76"],
 
 Cell["\<\
 The comparison table. \[OpenCurlyDoubleQuote]Zebra gain\
@@ -394,7 +396,7 @@ Cell[BoxData[{
              "]"}]}]}], "|>"}]}], "]"}]}], "]"}], ",", 
      RowBox[{"Keys", "[", "policies", "]"}]}], "]"}], "]"}]}]}], "Input",
  CellChangeTimes->{4.004595491687894*^9},
- CellLabel->"In[13]:=",ExpressionUUID->"8c69cbf3-cb81-4020-8bfb-40f9d7e35c49"],
+ CellLabel->"In[63]:=",ExpressionUUID->"8c69cbf3-cb81-4020-8bfb-40f9d7e35c49"],
 
 Cell[BoxData[
  TagBox[
@@ -406,11 +408,11 @@ Cell[BoxData[
          "Hyenas at 50 yr (%)" -> 119, 
          "Zebra gain vs nothing, 90% of runs" -> {0, 0}, "Lowest lions (%)" -> 
          62, "Lowest hyenas (%)" -> 95, "Runs with lions below half (%)" -> 
-         0|>, "One-off cull (18%)" -> <|
-        "Zebra at 50 yr (%)" -> 103, "Lions at 50 yr (%)" -> 80, 
-         "Hyenas at 50 yr (%)" -> 127, 
-         "Zebra gain vs nothing, 90% of runs" -> {2, 3}, "Lowest lions (%)" -> 
-         58, "Lowest hyenas (%)" -> 100, "Runs with lions below half (%)" -> 
+         0|>, "One-off cull (8%)" -> <|
+        "Zebra at 50 yr (%)" -> 102, "Lions at 50 yr (%)" -> 83, 
+         "Hyenas at 50 yr (%)" -> 123, 
+         "Zebra gain vs nothing, 90% of runs" -> {1, 1}, "Lowest lions (%)" -> 
+         61, "Lowest hyenas (%)" -> 97, "Runs with lions below half (%)" -> 
          0|>, "Cull 10% a year for 10 years" -> <|
         "Zebra at 50 yr (%)" -> 114, "Lions at 50 yr (%)" -> 56, 
          "Hyenas at 50 yr (%)" -> 160, 
@@ -433,7 +435,7 @@ Cell[BoxData[
          "Lowest lions (%)" -> 73, "Lowest hyenas (%)" -> 44, 
          "Runs with lions below half (%)" -> 0|>|>, "AllowEmbedding" -> True, 
      "InitialShape" -> TypeSystem`PackageScope`HeaderShape[<|{All, 
-          TypeSystem`PackageScope`KeyDummy[0]} -> 
+          TypeSystem`PackageScope`KeyDummy[1]} -> 
         1, {All, "Zebra at 50 yr (%)"} -> 1, {All, "Lions at 50 yr (%)"} -> 
         1, {All, "Hyenas at 50 yr (%)"} -> 
         1, {All, "Zebra gain vs nothing, 90% of runs"} -> 
@@ -472,7 +474,7 @@ Cell[BoxData[
          TypeSystem`Atom[Integer]}], 6], "Meta" -> <||>, "RowTarget" -> 20, 
      "ColumnTarget" -> 10, "Shape" -> 
      TypeSystem`PackageScope`HeaderShape[<|{All, 
-          TypeSystem`PackageScope`KeyDummy[0]} -> 
+          TypeSystem`PackageScope`KeyDummy[1]} -> 
         1, {All, "Zebra at 50 yr (%)"} -> 1, {All, "Lions at 50 yr (%)"} -> 
         1, {All, "Hyenas at 50 yr (%)"} -> 
         1, {All, "Zebra gain vs nothing, 90% of runs"} -> 
@@ -919,9 +921,9 @@ Cell[BoxData[
               Annotation[
                EventHandler[
                 MouseAppearance[
-                 Mouseover["One-off cull (18%)", 
+                 Mouseover["One-off cull (8%)", 
                   Style[
-                  "One-off cull (18%)", FontColor -> 
+                  "One-off cull (8%)", FontColor -> 
                    RGBColor[
                     0.2749633796890805, 0.536987306253161, 
                     0.791992189065661]]], "LinkHand"], {"MouseClicked", 1} :> 
@@ -937,11 +939,11 @@ Cell[BoxData[
                    TypeSystem`NestedGrid`PackagePrivate`localHold[
                     TypeSystem`NestedGrid`PackagePrivate`localHold[
                     TypeSystem`NestedGrid`PackagePrivate`$outputID$$]]][{
-                    Key["One-off cull (18%)"]}, 1]]], 
+                    Key["One-off cull (8%)"]}, 1]]], 
                TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{
-                 Key["One-off cull (18%)"]}, "RowHeader", False], "Mouse"], 
+                 Key["One-off cull (8%)"]}, "RowHeader", False], "Mouse"], 
               ImageSize -> {{313.6, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], Background -> 
              RGBColor[
@@ -950,11 +952,11 @@ Cell[BoxData[
             Item[
              Pane[
               Annotation[
-               RawBoxes["103"], 
+               RawBoxes["102"], 
                TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{
-                 Key["One-off cull (18%)"], 
+                 Key["One-off cull (8%)"], 
                  Key["Zebra at 50 yr (%)"]}, "Item", False], "Mouse"], 
               ImageSize -> {{34, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
@@ -962,11 +964,11 @@ Cell[BoxData[
             Item[
              Pane[
               Annotation[
-               RawBoxes["80"], 
+               RawBoxes["83"], 
                TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{
-                 Key["One-off cull (18%)"], 
+                 Key["One-off cull (8%)"], 
                  Key["Lions at 50 yr (%)"]}, "Item", False], "Mouse"], 
               ImageSize -> {{34, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
@@ -974,11 +976,11 @@ Cell[BoxData[
             Item[
              Pane[
               Annotation[
-               RawBoxes["127"], 
+               RawBoxes["123"], 
                TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{
-                 Key["One-off cull (18%)"], 
+                 Key["One-off cull (8%)"], 
                  Key["Hyenas at 50 yr (%)"]}, "Item", False], "Mouse"], 
               ImageSize -> {{34, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
@@ -989,9 +991,9 @@ Cell[BoxData[
                EventHandler[
                 MouseAppearance[
                  Mouseover[
-                  Style[{2, 3}, ShowStringCharacters -> False], 
+                  Style[{1, 1}, ShowStringCharacters -> False], 
                   Style[
-                   Style[{2, 3}, ShowStringCharacters -> False], FontColor -> 
+                   Style[{1, 1}, ShowStringCharacters -> False], FontColor -> 
                    RGBColor[
                     0.2749633796890805, 0.536987306253161, 
                     0.791992189065661]]], "LinkHand"], {"MouseClicked", 1} :> 
@@ -1007,22 +1009,22 @@ Cell[BoxData[
                    TypeSystem`NestedGrid`PackagePrivate`localHold[
                     TypeSystem`NestedGrid`PackagePrivate`localHold[
                     TypeSystem`NestedGrid`PackagePrivate`$outputID$$]]][{
-                    Key["One-off cull (18%)"], 
+                    Key["One-off cull (8%)"], 
                     Key["Zebra gain vs nothing, 90% of runs"]}, 4]]], 
                TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{
-                 Key["One-off cull (18%)"], 
+                 Key["One-off cull (8%)"], 
                  Key["Zebra gain vs nothing, 90% of runs"]}, "Item", False], 
                "Mouse"], ImageMargins -> {{5, 3}, {4, 5}}]], 
             Item[
              Pane[
               Annotation[
-               RawBoxes["58"], 
+               RawBoxes["61"], 
                TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{
-                 Key["One-off cull (18%)"], 
+                 Key["One-off cull (8%)"], 
                  Key["Lowest lions (%)"]}, "Item", False], "Mouse"], 
               ImageSize -> {{34, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
@@ -1030,11 +1032,11 @@ Cell[BoxData[
             Item[
              Pane[
               Annotation[
-               RawBoxes["100"], 
+               RawBoxes["97"], 
                TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{
-                 Key["One-off cull (18%)"], 
+                 Key["One-off cull (8%)"], 
                  Key["Lowest hyenas (%)"]}, "Item", False], "Mouse"], 
               ImageSize -> {{34, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
@@ -1046,7 +1048,7 @@ Cell[BoxData[
                TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
                 TypeSystem`NestedGrid`PackagePrivate`localHold[
                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{
-                 Key["One-off cull (18%)"], 
+                 Key["One-off cull (8%)"], 
                  Key["Runs with lions below half (%)"]}, "Item", False], 
                "Mouse"], ImageSize -> {{34, Full}, Automatic}, 
               ImageMargins -> {{5, 3}, {4, 5}}], 
@@ -1916,8 +1918,8 @@ lastPathIsLeafHeader, TypeSystem`NestedGrid`PackagePrivate`headerHidden$ = And[
   SelectWithContents->True,
   Selectable->False]], "Output",
  CellChangeTimes->{4.004595609021151*^9, 4.004596207873377*^9, 
-  4.004866507175449*^9},
- CellLabel->"Out[14]=",ExpressionUUID->"eb7024e2-e984-4314-b57f-8dce1b434105"]
+  4.004866507175449*^9, 4.0048684836133633`*^9},
+ CellLabel->"Out[64]=",ExpressionUUID->"a40e5b8c-bcdf-474e-b8e3-f10a47a31aef"]
 }, Open  ]],
 
 Cell["\<\
@@ -1942,14 +1944,14 @@ Cell[BoxData[{
  RowBox[{
   RowBox[{"names", "=", 
    RowBox[{"{", 
-    RowBox[{"\"\<Do nothing\>\"", ",", "\"\<One-off cull (18%)\>\"", 
+    RowBox[{"\"\<Do nothing\>\"", ",", "\"\<One-off cull (8%)\>\"", 
      ",", "\"\<Cull 10% a year for 10 years\>\"", 
      ",", "\"\<More water points\>\"", ",", "\"\<Water helps hunting most\>\"",
       ",", "\"\<Close water points\>\""}], "}"}]}], ";"}], "\n", 
  RowBox[{
   RowBox[{"labelsP", "=", 
    RowBox[{"{", 
-    RowBox[{"\"\<Do nothing\>\"", ",", "\"\<One-off cull\\n(18%)\>\"", 
+    RowBox[{"\"\<Do nothing\>\"", ",", "\"\<One-off cull\\n(8%)\>\"", 
      ",", "\"\<Cull 10%/yr\\nfor 10 years\>\"", 
      ",", "\"\<More water:\\nequal effects\>\"", 
      ",", "\"\<More water:\\nmainly hunting\>\"", 
@@ -2072,8 +2074,9 @@ Cell[BoxData[{
         RowBox[{"LegendMarkerSize", "->", "10"}], ",", 
         RowBox[{"LegendLayout", "->", "\"\<Row\>\""}]}], "]"}], ",", 
       "Below"}], "]"}]}], "]"}]}]}], "Input",
- CellChangeTimes->{4.004596646220368*^9},
- CellLabel->"In[15]:=",ExpressionUUID->"d37b8d91-4271-4ce7-8c2f-8cdbf1bad212"],
+ CellChangeTimes->{
+  4.004596646220368*^9, {4.004868259248701*^9, 4.00486828194597*^9}},
+ CellLabel->"In[65]:=",ExpressionUUID->"d37b8d91-4271-4ce7-8c2f-8cdbf1bad212"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -2088,10 +2091,10 @@ Cell[BoxData[
          RGBColor[0.368417, 0.506779, 0.709798], 
          PointSize[0.018], 
          StyleBox[{{}, {
-            LineBox[{{1.78, 88.99608373731424}, {1.78, 103.48949699636802`}}], 
+            LineBox[{{1.78, 87.80758080667795}, {1.78, 102.04777884214242`}}], 
             
-            LineBox[{{1.78, 103.48949699636802`}, {1.78, 
-             114.85115354124358`}}]}}, Antialiasing -> False]}, {
+            LineBox[{{1.78, 102.04777884214242`}, {1.78, 
+             113.30506958947231`}}]}}, Antialiasing -> False]}, {
          RGBColor[0.368417, 0.506779, 0.709798], 
          PointSize[0.018], 
          StyleBox[{{}, {
@@ -2127,8 +2130,8 @@ Cell[BoxData[
          RGBColor[0.880722, 0.611041, 0.142051], 
          PointSize[0.018], 
          StyleBox[{{}, {
-            LineBox[{{2., 77.09039299108876}, {2., 79.74164195711722}}], 
-            LineBox[{{2., 79.74164195711722}, {2., 82.16459036729175}}]}}, 
+            LineBox[{{2., 79.82369685663767}, {2., 82.78923250327645}}], 
+            LineBox[{{2., 82.78923250327645}, {2., 85.27259362810697}}]}}, 
           Antialiasing -> False]}, {
          RGBColor[0.880722, 0.611041, 0.142051], 
          PointSize[0.018], 
@@ -2167,11 +2170,11 @@ Cell[BoxData[
          PointSize[0.018], 
          StyleBox[{{}, {
             
-            LineBox[{{2.22, 117.56953529885597`}, {2.22, 
-             127.25766042698694`}}], 
+            LineBox[{{2.22, 113.10306493576418`}, {2.22, 
+             122.74594184047365`}}], 
             
-            LineBox[{{2.22, 127.25766042698694`}, {2.22, 
-             135.97533051458132`}}]}}, Antialiasing -> False]}, {
+            LineBox[{{2.22, 122.74594184047365`}, {2.22, 
+             131.2583606963131}}]}}, Antialiasing -> False]}, {
          RGBColor[0.560181, 0.691569, 0.194885], 
          PointSize[0.018], 
          StyleBox[{{}, {
@@ -2225,14 +2228,14 @@ Cell[BoxData[
            GeometricTransformationBox[
             LineBox[{}], {{{1., 0.}, {0., 1.}}, {0., 0.}}], 
            GeometricTransformationBox[
-            LineBox[{{{1.78, 114.85115354124358`}, 
-               Offset[{3, 0}, {1.78, 114.85115354124358`}]}, {{1.78, 
-               114.85115354124358`}, 
-               Offset[{-3, 0}, {1.78, 114.85115354124358`}]}, {{1.78, 
-               88.99608373731424}, 
-               Offset[{3, 0}, {1.78, 88.99608373731424}]}, {{1.78, 
-               88.99608373731424}, 
-               Offset[{-3, 0}, {1.78, 88.99608373731424}]}}], {{{1., 0.}, {0.,
+            LineBox[{{{1.78, 113.30506958947231`}, 
+               Offset[{3, 0}, {1.78, 113.30506958947231`}]}, {{1.78, 
+               113.30506958947231`}, 
+               Offset[{-3, 0}, {1.78, 113.30506958947231`}]}, {{1.78, 
+               87.80758080667795}, 
+               Offset[{3, 0}, {1.78, 87.80758080667795}]}, {{1.78, 
+               87.80758080667795}, 
+               Offset[{-3, 0}, {1.78, 87.80758080667795}]}}], {{{1., 0.}, {0.,
               1.}}, {0., 0.}}]}, Antialiasing -> False]}, {
          RGBColor[0.368417, 0.506779, 0.709798], 
          PointSize[0.018], 
@@ -2315,14 +2318,14 @@ Cell[BoxData[
            GeometricTransformationBox[
             LineBox[{}], {{{1., 0.}, {0., 1.}}, {0., 0.}}], 
            GeometricTransformationBox[
-            LineBox[{{{2., 82.16459036729175}, 
-               Offset[{3, 0}, {2., 82.16459036729175}]}, {{2., 
-               82.16459036729175}, 
-               Offset[{-3, 0}, {2., 82.16459036729175}]}, {{2., 
-               77.09039299108876}, 
-               Offset[{3, 0}, {2., 77.09039299108876}]}, {{2., 
-               77.09039299108876}, 
-               Offset[{-3, 0}, {2., 77.09039299108876}]}}], {{{1., 0.}, {0., 
+            LineBox[{{{2., 85.27259362810697}, 
+               Offset[{3, 0}, {2., 85.27259362810697}]}, {{2., 
+               85.27259362810697}, 
+               Offset[{-3, 0}, {2., 85.27259362810697}]}, {{2., 
+               79.82369685663767}, 
+               Offset[{3, 0}, {2., 79.82369685663767}]}, {{2., 
+               79.82369685663767}, 
+               Offset[{-3, 0}, {2., 79.82369685663767}]}}], {{{1., 0.}, {0., 
              1.}}, {0., 0.}}]}, Antialiasing -> False]}, {
          RGBColor[0.880722, 0.611041, 0.142051], 
          PointSize[0.018], 
@@ -2405,14 +2408,14 @@ Cell[BoxData[
            GeometricTransformationBox[
             LineBox[{}], {{{1., 0.}, {0., 1.}}, {0., 0.}}], 
            GeometricTransformationBox[
-            LineBox[{{{2.22, 135.97533051458132`}, 
-               Offset[{3, 0}, {2.22, 135.97533051458132`}]}, {{2.22, 
-               135.97533051458132`}, 
-               Offset[{-3, 0}, {2.22, 135.97533051458132`}]}, {{2.22, 
-               117.56953529885597`}, 
-               Offset[{3, 0}, {2.22, 117.56953529885597`}]}, {{2.22, 
-               117.56953529885597`}, 
-               Offset[{-3, 0}, {2.22, 117.56953529885597`}]}}], {{{1., 0.}, {
+            LineBox[{{{2.22, 131.2583606963131}, 
+               Offset[{3, 0}, {2.22, 131.2583606963131}]}, {{2.22, 
+               131.2583606963131}, 
+               Offset[{-3, 0}, {2.22, 131.2583606963131}]}, {{2.22, 
+               113.10306493576418`}, 
+               Offset[{3, 0}, {2.22, 113.10306493576418`}]}, {{2.22, 
+               113.10306493576418`}, 
+               Offset[{-3, 0}, {2.22, 113.10306493576418`}]}}], {{{1., 0.}, {
              0., 1.}}, {0., 0.}}]}, Antialiasing -> False]}, {
          RGBColor[0.560181, 0.691569, 0.194885], 
          PointSize[0.018], 
@@ -2481,7 +2484,7 @@ Cell[BoxData[
            PointSize[0.018], 
            AbsoluteThickness[2], 
            
-           PointBox[{{0.78, 101.0037104849426}, {1.78, 103.48949699636802`}, {
+           PointBox[{{0.78, 101.0037104849426}, {1.78, 102.04777884214242`}, {
             2.78, 113.85731376584091`}, {3.78, 114.16925725037927`}, {4.78, 
             78.01775314096614}, {5.78, 95.47068251381472}}]}, 
           Annotation[#, "Charting`Private`Tag#1"]& ], 
@@ -2490,7 +2493,7 @@ Cell[BoxData[
            PointSize[0.018], 
            AbsoluteThickness[2], 
            
-           PointBox[{{1., 84.95244196915323}, {2., 79.74164195711722}, {3., 
+           PointBox[{{1., 84.95244196915323}, {2., 82.78923250327645}, {3., 
             55.72791464287521}, {4., 100.90383767528652`}, {5., 
             117.52775824028147`}, {6., 73.29500241584263}}]}, 
           Annotation[#, "Charting`Private`Tag#2"]& ], 
@@ -2500,7 +2503,7 @@ Cell[BoxData[
            AbsoluteThickness[2], 
            
            PointBox[{{1.22, 119.47317736549165`}, {2.22, 
-            127.25766042698694`}, {3.22, 159.74608269264994`}, {4.22, 
+            122.74594184047365`}, {3.22, 159.74608269264994`}, {4.22, 
             133.87148964525895`}, {5.22, 96.22852480900168}, {6.22, 
             114.0174697739369}}]}, 
           Annotation[#, "Charting`Private`Tag#3"]& ]}, {
@@ -2520,7 +2523,7 @@ Cell[BoxData[
                 PointSize[0.018]], 
                
                Point[{{0.78, 101.0037104849426}, {1.78, 
-                103.48949699636802`}, {2.78, 113.85731376584091`}, {3.78, 
+                102.04777884214242`}, {2.78, 113.85731376584091`}, {3.78, 
                 114.16925725037927`}, {4.78, 78.01775314096614}, {5.78, 
                 95.47068251381472}}]}, "Charting`Private`Tag#1"], 
              Annotation[{
@@ -2529,7 +2532,7 @@ Cell[BoxData[
                 RGBColor[0.880722, 0.611041, 0.142051], 
                 PointSize[0.018]], 
                
-               Point[{{1., 84.95244196915323}, {2., 79.74164195711722}, {3., 
+               Point[{{1., 84.95244196915323}, {2., 82.78923250327645}, {3., 
                 55.72791464287521}, {4., 100.90383767528652`}, {5., 
                 117.52775824028147`}, {6., 73.29500241584263}}]}, 
               "Charting`Private`Tag#2"], 
@@ -2540,7 +2543,7 @@ Cell[BoxData[
                 PointSize[0.018]], 
                
                Point[{{1.22, 119.47317736549165`}, {2.22, 
-                127.25766042698694`}, {3.22, 159.74608269264994`}, {4.22, 
+                122.74594184047365`}, {3.22, 159.74608269264994`}, {4.22, 
                 133.87148964525895`}, {5.22, 96.22852480900168}, {6.22, 
                 114.0174697739369}}]}, "Charting`Private`Tag#3"]}}, <|
            "HighlightElements" -> <|
@@ -2618,7 +2621,7 @@ Cell[BoxData[
             RGBColor[0.368417, 0.506779, 0.709798], 
             PointSize[0.018]], 
            
-           Point[{{0.78, 101.0037104849426}, {1.78, 103.48949699636802`}, {
+           Point[{{0.78, 101.0037104849426}, {1.78, 102.04777884214242`}, {
             2.78, 113.85731376584091`}, {3.78, 114.16925725037927`}, {4.78, 
             78.01775314096614}, {5.78, 95.47068251381472}}]}, 
           "Charting`Private`Tag#1"], 
@@ -2628,7 +2631,7 @@ Cell[BoxData[
             RGBColor[0.880722, 0.611041, 0.142051], 
             PointSize[0.018]], 
            
-           Point[{{1., 84.95244196915323}, {2., 79.74164195711722}, {3., 
+           Point[{{1., 84.95244196915323}, {2., 82.78923250327645}, {3., 
             55.72791464287521}, {4., 100.90383767528652`}, {5., 
             117.52775824028147`}, {6., 73.29500241584263}}]}, 
           "Charting`Private`Tag#2"], 
@@ -2638,7 +2641,7 @@ Cell[BoxData[
             RGBColor[0.560181, 0.691569, 0.194885], 
             PointSize[0.018]], 
            
-           Point[{{1.22, 119.47317736549165`}, {2.22, 127.25766042698694`}, {
+           Point[{{1.22, 119.47317736549165`}, {2.22, 122.74594184047365`}, {
             3.22, 159.74608269264994`}, {4.22, 133.87148964525895`}, {5.22, 
             96.22852480900168}, {6.22, 114.0174697739369}}]}, 
           "Charting`Private`Tag#3"]}}, <|
@@ -2683,7 +2686,7 @@ Cell[BoxData[
         TraditionalForm], None}, {None, None}}, 
     FrameTicks -> {{Automatic, None}, {{{1, 
          FormBox["\"Do nothing\"", TraditionalForm]}, {2, 
-         FormBox["\"One-off cull\\n(18%)\"", TraditionalForm]}, {3, 
+         FormBox["\"One-off cull\\n(8%)\"", TraditionalForm]}, {3, 
          FormBox["\"Cull 10%/yr\\nfor 10 years\"", TraditionalForm]}, {4, 
          FormBox["\"More water:\\nequal effects\"", TraditionalForm]}, {5, 
          FormBox["\"More water:\\nmainly hunting\"", TraditionalForm]}, {6, 
@@ -2910,8 +2913,10 @@ Cell[BoxData[
      RowBox[{#, ",", 
        RowBox[{"Placed", "[", 
          RowBox[{#2, ",", "Below"}], "]"}]}], "]"}]& )]], "Output",
- CellChangeTimes->{4.004596647466567*^9, 4.004866507574932*^9},
- CellLabel->"Out[21]=",ExpressionUUID->"09a08d08-66f6-4c09-b4ea-2acff242c444"]
+ CellChangeTimes->{
+  4.004596647466567*^9, 4.004866507574932*^9, {4.004868279302801*^9, 
+   4.004868283271535*^9}, 4.00486848375883*^9},
+ CellLabel->"Out[71]=",ExpressionUUID->"22bc45d6-55c2-4b8b-8344-979429eceeec"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -3046,7 +3051,7 @@ Cell[BoxData[{
       "Right"}], "]"}]}], "]"}]}]}], "Input",
  CellChangeTimes->{
   4.004595554210507*^9, {4.004866268677533*^9, 4.004866273751245*^9}},
- CellLabel->"In[22]:=",ExpressionUUID->"77746266-b640-4c4e-ba5d-a693500b101e"],
+ CellLabel->"In[72]:=",ExpressionUUID->"77746266-b640-4c4e-ba5d-a693500b101e"],
 
 Cell[BoxData[
  TemplateBox[{
@@ -3691,15 +3696,17 @@ Cell[BoxData[
      RowBox[{#, ",", 
        RowBox[{"Placed", "[", 
          RowBox[{#2, ",", "After"}], "]"}]}], "]"}]& )]], "Output",
- CellChangeTimes->{4.0045956116195593`*^9, 4.004866509766844*^9},
- CellLabel->"Out[27]=",ExpressionUUID->"0dafd4b3-7dac-42cf-afdd-4d0aff26ec24"]
+ CellChangeTimes->{4.0045956116195593`*^9, 4.004866509766844*^9, 
+  4.004868485999606*^9},
+ CellLabel->"Out[77]=",ExpressionUUID->"7ae4cf2b-cf73-498b-8200-82e289e13357"]
 }, Open  ]],
 
 Cell["\<\
-Do the lions ever come back? We follow the 20% cull for 400 years\
+Do the lions ever come back? We follow a 20% cull for 400 years and compare \
+it with doing nothing, under the same rain,\
 \>", "Text",
- CellChangeTimes->{
-  4.004595575144394*^9},ExpressionUUID->"0dd92108-bd25-425c-b868-\
+ CellChangeTimes->{4.004595575144394*^9, 
+  4.004867630861576*^9},ExpressionUUID->"0dd92108-bd25-425c-b868-\
 814f4f16c257"],
 
 Cell[CellGroupData[{
@@ -3709,11 +3716,15 @@ Cell[BoxData[{
   RowBox[{"longRun", "=", 
    RowBox[{"runNoDrought", "[", 
     RowBox[{
-     RowBox[{"<|", 
+     RowBox[{"Association", "[", 
       RowBox[{"none", ",", 
        RowBox[{"\"\<cull\>\"", "->", "0.2"}], ",", 
-       RowBox[{"\"\<cullEnd\>\"", "->", "10"}]}], "|>"}], ",", "400"}], 
+       RowBox[{"\"\<cullEnd\>\"", "->", "10"}]}], "]"}], ",", "400"}], 
     "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"noCull", "=", 
+   RowBox[{"runNoDrought", "[", 
+    RowBox[{"none", ",", "400"}], "]"}]}], ";"}], "\n", 
  RowBox[{"Dataset", "[", 
   RowBox[{"AssociationMap", "[", 
    RowBox[{
@@ -3721,30 +3732,38 @@ Cell[BoxData[{
      RowBox[{"Round", "[", 
       RowBox[{
        RowBox[{
-        RowBox[{"longRun", "[", 
-         RowBox[{"[", 
-          RowBox[{
-           RowBox[{
-            RowBox[{"Round", "[", 
-             RowBox[{"#", "/", "0.1"}], "]"}], "+", "1"}], ",", "2"}], "]"}], 
-         "]"}], "/", "scale"}], ",", "0.01"}], "]"}], "&"}], ",", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"longRun", "[", 
+           RowBox[{"[", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"Round", "[", 
+               RowBox[{"#", "/", "0.1"}], "]"}], "+", "1"}], ",", "2", ",", 
+             "2"}], "]"}], "]"}], ",", 
+          RowBox[{"noCull", "[", 
+           RowBox[{"[", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"Round", "[", 
+               RowBox[{"#", "/", "0.1"}], "]"}], "+", "1"}], ",", "2", ",", 
+             "2"}], "]"}], "]"}]}], "}"}], "/", "Lstar3"}], ",", "0.01"}], 
+      "]"}], "&"}], ",", 
     RowBox[{"{", 
      RowBox[{"50", ",", "100", ",", "200", ",", "300", ",", "400"}], "}"}]}], 
    "]"}], "]"}]}], "Input",
- CellChangeTimes->{4.004595585408867*^9},
- CellLabel->"In[28]:=",ExpressionUUID->"59441bdf-9e5b-475a-b711-d479a6ae8bd3"],
+ CellChangeTimes->{4.004595585408867*^9, 4.004867619601952*^9},
+ CellLabel->"In[78]:=",ExpressionUUID->"59441bdf-9e5b-475a-b711-d479a6ae8bd3"],
 
 Cell[BoxData[
  TagBox[
   TagBox[
    DynamicModuleBox[{TypeSystem`NestedGrid`PackagePrivate`$state$$ = <|
     "InitialData" -> <|
-      50 -> {1.36, 0.3, 2.06}, 100 -> {1.27, 0.38, 1.85}, 
-       200 -> {1.2, 0.5700000000000001, 1.54}, 
-       300 -> {1.17, 0.67, 1.3800000000000001`}, 
-       400 -> {1.1500000000000001`, 0.7000000000000001, 1.31}|>, 
-     "AllowEmbedding" -> True, "InitialShape" -> 
-     TypeSystem`PackageScope`Limited[
+      50 -> {0.3, 0.86}, 100 -> {0.38, 0.73}, 
+       200 -> {0.5700000000000001, 0.73}, 300 -> {0.67, 0.73}, 
+       400 -> {0.7000000000000001, 0.73}|>, "AllowEmbedding" -> True, 
+     "InitialShape" -> TypeSystem`PackageScope`Limited[
        TypeSystem`PackageScope`ColumnShape[
         TypeSystem`PackageScope`KeyValueShape[
          TypeSystem`PackageScope`AtomShape[34], 
@@ -3752,7 +3771,7 @@ Cell[BoxData[
        DirectedInfinity[1], {}], "InitialType" -> TypeSystem`Assoc[
        TypeSystem`Atom[Integer], 
        TypeSystem`Vector[
-        TypeSystem`Atom[Real], 3], 5], "Meta" -> <||>, "RowTarget" -> 20, 
+        TypeSystem`Atom[Real], 2], 5], "Meta" -> <||>, "RowTarget" -> 20, 
      "ColumnTarget" -> 10, "Shape" -> TypeSystem`PackageScope`Limited[
        TypeSystem`PackageScope`ColumnShape[
         TypeSystem`PackageScope`KeyValueShape[
@@ -3761,7 +3780,7 @@ Cell[BoxData[
        DirectedInfinity[1], {}], "Type" -> TypeSystem`Assoc[
        TypeSystem`Atom[Integer], 
        TypeSystem`Vector[
-        TypeSystem`Atom[Real], 3], 5], "Path" -> {}, "DisplayedRowCount" -> 5,
+        TypeSystem`Atom[Real], 2], 5], "Path" -> {}, "DisplayedRowCount" -> 5,
       "DisplayedColumnCount" -> 1, "DataRowCount" -> 5, "DataColumnCount" -> 
      1, "SortPaths" -> {}, "SortDirections" -> {}, "HiddenItemsMap" -> Null, 
      "UpdateType" -> 1|>, TypeSystem`NestedGrid`PackagePrivate`$outputID$$, 
@@ -3813,9 +3832,9 @@ Cell[BoxData[
                EventHandler[
                 MouseAppearance[
                  Mouseover[
-                  Style[{1.36, 0.3, 2.06}, ShowStringCharacters -> False], 
+                  Style[{0.3, 0.86}, ShowStringCharacters -> False], 
                   Style[
-                   Style[{1.36, 0.3, 2.06}, ShowStringCharacters -> False], 
+                   Style[{0.3, 0.86}, ShowStringCharacters -> False], 
                    FontColor -> 
                    RGBColor[
                     0.2749633796890805, 0.536987306253161, 
@@ -3878,9 +3897,9 @@ Cell[BoxData[
                EventHandler[
                 MouseAppearance[
                  Mouseover[
-                  Style[{1.27, 0.38, 1.85}, ShowStringCharacters -> False], 
+                  Style[{0.38, 0.73}, ShowStringCharacters -> False], 
                   Style[
-                   Style[{1.27, 0.38, 1.85}, ShowStringCharacters -> False], 
+                   Style[{0.38, 0.73}, ShowStringCharacters -> False], 
                    FontColor -> 
                    RGBColor[
                     0.2749633796890805, 0.536987306253161, 
@@ -3913,8 +3932,9 @@ Cell[BoxData[
                   Style[
                    RawBoxes["200"], FontColor -> 
                    RGBColor[
-                    0.2749633796890805, 0.536987306253161, 0.791992189065661]]
-                  ], "LinkHand"], {"MouseClicked", 1} :> If[
+                    0.2749633796890805, 0.536987306253161, 
+                    0.791992189065661]]], "LinkHand"], {"MouseClicked", 1} :> 
+                If[
                   TypeSystem`NestedGrid`PackagePrivate`checkInteractivity[
                   TypeSystem`NestedGrid`PackagePrivate`$state$$], 
                   TypeSystem`NestedGrid`PackagePrivate`updateState[
@@ -3943,12 +3963,12 @@ Cell[BoxData[
                 MouseAppearance[
                  Mouseover[
                   
-                  Style[{1.2, 0.5700000000000001, 1.54}, ShowStringCharacters -> 
+                  Style[{0.5700000000000001, 0.73}, ShowStringCharacters -> 
                    False], 
                   Style[
                    
-                   Style[{1.2, 0.5700000000000001, 1.54}, 
-                    ShowStringCharacters -> False], FontColor -> 
+                   Style[{0.5700000000000001, 0.73}, ShowStringCharacters -> 
+                    False], FontColor -> 
                    RGBColor[
                     0.2749633796890805, 0.536987306253161, 
                     0.791992189065661]]], "LinkHand"], {"MouseClicked", 1} :> 
@@ -4010,13 +4030,10 @@ Cell[BoxData[
                EventHandler[
                 MouseAppearance[
                  Mouseover[
-                  
-                  Style[{1.17, 0.67, 1.3800000000000001`}, 
-                   ShowStringCharacters -> False], 
+                  Style[{0.67, 0.73}, ShowStringCharacters -> False], 
                   Style[
-                   
-                   Style[{1.17, 0.67, 1.3800000000000001`}, 
-                    ShowStringCharacters -> False], FontColor -> 
+                   Style[{0.67, 0.73}, ShowStringCharacters -> False], 
+                   FontColor -> 
                    RGBColor[
                     0.2749633796890805, 0.536987306253161, 
                     0.791992189065661]]], "LinkHand"], {"MouseClicked", 1} :> 
@@ -4079,12 +4096,12 @@ Cell[BoxData[
                 MouseAppearance[
                  Mouseover[
                   
-                  Style[{1.1500000000000001`, 0.7000000000000001, 1.31}, 
-                   ShowStringCharacters -> False], 
+                  Style[{0.7000000000000001, 0.73}, ShowStringCharacters -> 
+                   False], 
                   Style[
                    
-                   Style[{1.1500000000000001`, 0.7000000000000001, 1.31}, 
-                    ShowStringCharacters -> False], FontColor -> 
+                   Style[{0.7000000000000001, 0.73}, ShowStringCharacters -> 
+                    False], FontColor -> 
                    RGBColor[
                     0.2749633796890805, 0.536987306253161, 
                     0.791992189065661]]], "LinkHand"], {"MouseClicked", 1} :> 
@@ -4400,14 +4417,14 @@ lastPathIsLeafHeader, TypeSystem`NestedGrid`PackagePrivate`headerHidden$ = And[
           TypeSystem`NestedGrid`PackagePrivate`localHold[
           TypeSystem`NestedGrid`PackagePrivate`$outputID$$]]], StandardForm],
       ImageSizeCache->{
-       146.52092708333333`, {64.12863159179688, 69.86056518554688}},
+       115.28226041666667`, {64.12863159179688, 69.86056518554688}},
       TrackedSymbols:>{
        TypeSystem`NestedGrid`PackagePrivate`$state$$, 
         TypeSystem`NestedGrid`PackagePrivate`$grid$$}], 
      TypeSystem`NestedGrid`PackagePrivate`mouseAnnotation$$ = 
      MouseAnnotation[],
      ImageSizeCache->{
-      146.52092708333333`, {64.12863159179688, 69.86056518554688}}],
+      115.28226041666667`, {64.12863159179688, 69.86056518554688}}],
     BaseStyle->{
      LineBreakWithin -> False, 
       LightDarkAutoColorRules -> <|"MarkedColors" -> True|>},
@@ -4421,8 +4438,9 @@ lastPathIsLeafHeader, TypeSystem`NestedGrid`PackagePrivate`headerHidden$ = And[
   Editable->False,
   SelectWithContents->True,
   Selectable->False]], "Output",
- CellChangeTimes->{4.00459561229325*^9, 4.0048665105629883`*^9},
- CellLabel->"Out[29]=",ExpressionUUID->"254e528d-af0c-4ee6-a006-1c8acc8799a8"]
+ CellChangeTimes->{4.00459561229325*^9, 4.0048665105629883`*^9, 
+  4.004867622593627*^9, 4.004868487150373*^9},
+ CellLabel->"Out[80]=",ExpressionUUID->"b9b230e0-8c9c-4805-aae7-81a7342b35e6"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -4452,7 +4470,7 @@ Cell[BoxData[{
     "]"}], ";"}]}], "Input",
  CellChangeTimes->{
   4.0045956768008966`*^9, {4.004596661549312*^9, 4.004596662193439*^9}},
- CellLabel->"In[30]:=",ExpressionUUID->"dfec36a4-b9e1-493a-a640-7cdc4fce0469"]
+ CellLabel->"In[81]:=",ExpressionUUID->"dfec36a4-b9e1-493a-a640-7cdc4fce0469"]
 }, Open  ]]
 }, Open  ]]
 },
@@ -4476,43 +4494,43 @@ Notebook[{
 Cell[CellGroupData[{
 Cell[576, 22, 136, 3, 130, "Title",ExpressionUUID->"9fe2b733-14c4-4b72-b123-9e367d4e405b"],
 Cell[715, 27, 167, 3, 33, "Text",ExpressionUUID->"f9909a8a-1113-4e9f-b6b8-47162e30f367"],
-Cell[885, 32, 393, 8, 49, "Input",ExpressionUUID->"cff3b3f7-94dc-4457-8ef4-af96fda03347"],
-Cell[1281, 42, 234, 6, 33, "Text",ExpressionUUID->"1f27fc9e-422f-4c51-997b-d15494bdb1a5"],
-Cell[1518, 50, 1384, 34, 111, "Input",ExpressionUUID->"42aff6d9-72e1-4d0e-b367-4a58437b3654"],
-Cell[2905, 86, 240, 6, 33, "Text",ExpressionUUID->"0b7121f5-223b-4060-8c30-bfbaade5bf3a"],
+Cell[885, 32, 394, 8, 49, "Input",ExpressionUUID->"cff3b3f7-94dc-4457-8ef4-af96fda03347"],
+Cell[1282, 42, 234, 6, 33, "Text",ExpressionUUID->"1f27fc9e-422f-4c51-997b-d15494bdb1a5"],
+Cell[1519, 50, 1385, 34, 111, "Input",ExpressionUUID->"42aff6d9-72e1-4d0e-b367-4a58437b3654"],
+Cell[2907, 86, 240, 6, 33, "Text",ExpressionUUID->"0b7121f5-223b-4060-8c30-bfbaade5bf3a"],
 Cell[CellGroupData[{
-Cell[3170, 96, 885, 24, 29, "Input",ExpressionUUID->"8ed17563-47fe-4631-b2a8-c9658304bf0b"],
-Cell[4058, 122, 258, 5, 33, "Output",ExpressionUUID->"e1c02138-1b21-4272-8b6b-dba36a82d1f8"]
+Cell[3172, 96, 886, 24, 29, "Input",ExpressionUUID->"8ed17563-47fe-4631-b2a8-c9658304bf0b"],
+Cell[4061, 122, 281, 5, 33, "Output",ExpressionUUID->"a18993f0-3b8c-44bf-ac9c-32c7b0b7faf3"]
 }, Open  ]],
-Cell[4331, 130, 368, 8, 33, "Text",ExpressionUUID->"f574aac2-624e-407c-bf7c-469bccec8448"],
-Cell[4702, 140, 1304, 32, 49, "Input",ExpressionUUID->"d120e844-c3cd-411a-ade8-c80fca443f1d"],
-Cell[6009, 174, 222, 6, 33, "Text",ExpressionUUID->"facb4eed-a303-47cf-b3f0-a67103eeb9d5"],
-Cell[6234, 182, 1031, 27, 49, "Input",ExpressionUUID->"1743ec9c-e8ed-4dad-a998-48e840c5ef7d"],
-Cell[7268, 211, 297, 6, 33, "Text",ExpressionUUID->"f48b5998-afce-43b6-bac5-7afee675625f"],
-Cell[7568, 219, 2820, 82, 131, "Input",ExpressionUUID->"c1d2b298-1ab4-4f68-b11f-b8658abe7e76"],
-Cell[10391, 303, 295, 7, 33, "Text",ExpressionUUID->"f8b8e47d-6fc6-4ba2-ab30-a6d03d0e4547"],
+Cell[4357, 130, 416, 9, 33, "Text",ExpressionUUID->"f574aac2-624e-407c-bf7c-469bccec8448"],
+Cell[4776, 141, 1353, 33, 49, "Input",ExpressionUUID->"d120e844-c3cd-411a-ade8-c80fca443f1d"],
+Cell[6132, 176, 222, 6, 33, "Text",ExpressionUUID->"facb4eed-a303-47cf-b3f0-a67103eeb9d5"],
+Cell[6357, 184, 1031, 27, 49, "Input",ExpressionUUID->"1743ec9c-e8ed-4dad-a998-48e840c5ef7d"],
+Cell[7391, 213, 297, 6, 33, "Text",ExpressionUUID->"f48b5998-afce-43b6-bac5-7afee675625f"],
+Cell[7691, 221, 2820, 82, 131, "Input",ExpressionUUID->"c1d2b298-1ab4-4f68-b11f-b8658abe7e76"],
+Cell[10514, 305, 295, 7, 33, "Text",ExpressionUUID->"f8b8e47d-6fc6-4ba2-ab30-a6d03d0e4547"],
 Cell[CellGroupData[{
-Cell[10711, 314, 3209, 82, 151, "Input",ExpressionUUID->"8c69cbf3-cb81-4020-8bfb-40f9d7e35c49"],
-Cell[13923, 398, 80563, 1521, 204, "Output",ExpressionUUID->"eb7024e2-e984-4314-b57f-8dce1b434105"]
+Cell[10834, 316, 3209, 82, 151, "Input",ExpressionUUID->"8c69cbf3-cb81-4020-8bfb-40f9d7e35c49"],
+Cell[14046, 400, 80572, 1521, 204, "Output",ExpressionUUID->"a40e5b8c-bcdf-474e-b8e3-f10a47a31aef"]
 }, Open  ]],
-Cell[94501, 1922, 274, 6, 33, "Text",ExpressionUUID->"337d29b9-aa69-4f89-877f-01544ee41868"],
-Cell[94778, 1930, 262, 6, 33, "Text",ExpressionUUID->"be3fa054-3a18-4b9e-aa14-c88f0a1e3d4d"],
+Cell[94633, 1924, 274, 6, 33, "Text",ExpressionUUID->"337d29b9-aa69-4f89-877f-01544ee41868"],
+Cell[94910, 1932, 262, 6, 33, "Text",ExpressionUUID->"be3fa054-3a18-4b9e-aa14-c88f0a1e3d4d"],
 Cell[CellGroupData[{
-Cell[95065, 1940, 4817, 135, 192, "Input",ExpressionUUID->"d37b8d91-4271-4ce7-8c2f-8cdbf1bad212"],
-Cell[99885, 2077, 38371, 836, 329, "Output",ExpressionUUID->"09a08d08-66f6-4c09-b4ea-2acff242c444"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[138293, 2918, 4530, 130, 172, "Input",ExpressionUUID->"77746266-b640-4c4e-ba5d-a693500b101e"],
-Cell[142826, 3050, 29368, 644, 305, "Output",ExpressionUUID->"0dafd4b3-7dac-42cf-afdd-4d0aff26ec24"]
-}, Open  ]],
-Cell[172209, 3697, 191, 5, 33, "Text",ExpressionUUID->"0dd92108-bd25-425c-b868-814f4f16c257"],
-Cell[CellGroupData[{
-Cell[172425, 3706, 963, 28, 49, "Input",ExpressionUUID->"59441bdf-9e5b-475a-b711-d479a6ae8bd3"],
-Cell[173391, 3736, 37571, 688, 150, "Output",ExpressionUUID->"254e528d-af0c-4ee6-a006-1c8acc8799a8"]
+Cell[95197, 1942, 4863, 136, 192, "Input",ExpressionUUID->"d37b8d91-4271-4ce7-8c2f-8cdbf1bad212"],
+Cell[100063, 2080, 38434, 838, 329, "Output",ExpressionUUID->"22bc45d6-55c2-4b8b-8344-979429eceeec"]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[210999, 4429, 154, 2, 66, "Section",ExpressionUUID->"a7897584-6ef8-4f59-8a88-96889e7d56be"],
-Cell[211156, 4433, 792, 21, 49, "Input",ExpressionUUID->"dfec36a4-b9e1-493a-a640-7cdc4fce0469"]
+Cell[138534, 2923, 4530, 130, 172, "Input",ExpressionUUID->"77746266-b640-4c4e-ba5d-a693500b101e"],
+Cell[143067, 3055, 29393, 645, 305, "Output",ExpressionUUID->"7ae4cf2b-cf73-498b-8200-82e289e13357"]
+}, Open  ]],
+Cell[172475, 3703, 269, 6, 33, "Text",ExpressionUUID->"0dd92108-bd25-425c-b868-814f4f16c257"],
+Cell[CellGroupData[{
+Cell[172769, 3713, 1463, 42, 70, "Input",ExpressionUUID->"59441bdf-9e5b-475a-b711-d479a6ae8bd3"],
+Cell[174235, 3757, 37386, 685, 150, "Output",ExpressionUUID->"b9b230e0-8c9c-4805-aae7-81a7342b35e6"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[211658, 4447, 154, 2, 66, "Section",ExpressionUUID->"a7897584-6ef8-4f59-8a88-96889e7d56be"],
+Cell[211815, 4451, 792, 21, 49, "Input",ExpressionUUID->"dfec36a4-b9e1-493a-a640-7cdc4fce0469"]
 }, Open  ]]
 }, Open  ]]
 }
