@@ -13,8 +13,11 @@ updateRK4 = Function[{f, h}, Function[state,
      k4 = f[t + h] @@ (y + h k3);
      {t + h, y + h/6 (k1 + 2 k2 + 2 k3 + k4)}]]];
 
-(* RKF45: a state is {t, y, h}; the step h adapts so the error per step stays below tol.
-   Coefficients as in the lecture notebook RKF45.nb. *)
+(* RKF45, adapted from rkf45 in the lecture notebooks. A state is {t, y, h}; the step h adapts so
+   the error per step stays below tol (an absolute tolerance, in animals).
+   Each stage is built from all earlier stages (beta[[i]] . k), so the sixth stage uses k5 as
+   Fehlberg's scheme requires. The copies in Lorenz.nb and Limit Cycles.nb use f3 (k4) there;
+   90_numerics.nb, "Order of accuracy", shows that version falls to second order. *)
 updateRKF45prime = Function[{f, tol}, Function[state,
     Module[{t, y1, h, beta, alpha, c, cHat, k, TE, err, hNext},
      beta = N[{{2/9}, {1/12, 1/4}, {69/128, -243/128, 135/64},
