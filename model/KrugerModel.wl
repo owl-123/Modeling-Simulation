@@ -158,6 +158,11 @@ droughtModel = Function[{K0, eK, eA, T, rr, dLoss, dry},
 (* Which years are droughts: the same seed always gives the same years *)
 droughtYears[seed_, prob_, n_] := BlockRandom[SeedRandom[seed]; RandomChoice[{prob, 1 - prob} -> {1, 0}, n]];
 
+(* Rain-settled start: the rain model run for 600 years (30 whole rain cycles) from the Stage 1 balance.
+   Drought and management runs start here, on the rain cycle, rather than at the no-rain balance. *)
+rainStart := rainStart = runRK4[forSolver[rainModel[K, epsK, epsA, rainPeriod, rho]],
+    {Zstar, Lstar3, Hstar3}, 0.1, 600][[-1, 2]];
+
 
 (* ::Section:: *)
 (*Stage 4: management*)
